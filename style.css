@@ -2391,8 +2391,40 @@ body.sheet-locked {
 }
 
 .contact-form [data-fs-success] {
+  display: none;
+  color: #4CAF50;
+  padding: 12px;
+  background: rgba(76, 175, 80, 0.1);
   border: 1px solid rgba(76, 175, 80, 0.45);
+  border-radius: 6px;
+  margin-bottom: 16px;
+  text-align: center;
+  font-weight: 500;
+}
+
+.contact-form [data-fs-success][data-fs-active] {
+  display: block;
+  color: #4CAF50;
+  background: rgba(76, 175, 80, 0.1);
+  border-color: rgba(76, 175, 80, 0.45);
   animation: contactSuccessPop 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.contact-form [data-fs-error=""] {
+  display: none;
+  color: #f44336;
+  padding: 12px;
+  background: rgba(244, 67, 54, 0.1);
+  border-radius: 6px;
+  margin-bottom: 16px;
+  text-align: center;
+  font-weight: 500;
+}
+
+.contact-form [data-fs-error=""][data-fs-active] {
+  display: block;
+  color: #f44336;
+  background: rgba(244, 67, 54, 0.1);
 }
 
 .contact-form [data-fs-success]::before {

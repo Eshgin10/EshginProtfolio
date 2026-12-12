@@ -230,7 +230,7 @@ document.addEventListener("DOMContentLoaded", function () {
   if (successBox && typeof MutationObserver !== "undefined") {
     let sentTimer = null;
     const observer = new MutationObserver(() => {
-      const visible = window.getComputedStyle(successBox).display !== "none";
+      const visible = successBox.hasAttribute("data-fs-active") || window.getComputedStyle(successBox).display !== "none";
       if (visible) {
         contactBox.classList.add("is-sent");
         clearTimeout(sentTimer);
@@ -239,7 +239,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }, 2400);
       }
     });
-    observer.observe(successBox, { attributes: true, attributeFilter: ["style", "class", "hidden"] });
+    observer.observe(successBox, { attributes: true, attributeFilter: ["data-fs-active", "style", "class", "hidden"] });
   }
 });
 
