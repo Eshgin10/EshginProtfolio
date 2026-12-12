@@ -218,6 +218,7 @@ document.addEventListener("DOMContentLoaded", function () {
   const contactBox = document.querySelector(".contact-form");
   const form = contactBox ? contactBox.querySelector("form") : null;
   const successBox = contactBox ? contactBox.querySelector("[data-fs-success]") : null;
+  const submitBtn = form ? form.querySelector("[data-fs-submit-btn]") : null;
 
   if (!form) return;
 
@@ -227,19 +228,23 @@ document.addEventListener("DOMContentLoaded", function () {
     }, 100);
   });
 
-  if (successBox && typeof MutationObserver !== "undefined") {
+  if (successBox && submitBtn && typeof MutationObserver !== "undefined") {
     let sentTimer = null;
     const observer = new MutationObserver(() => {
-      const visible = successBox.hasAttribute("data-fs-active") || window.getComputedStyle(successBox).display !== "none";
-      if (visible) {
-        contactBox.classList.add("is-sent");
+      if (successBox.hasAttribute("data-fs-active")) {
+        submitBtn.classList.remove("is-sent");
+        void submitBtn.offsetWidth;
+        submitBtn.classList.add("is-sent");
+        submitBtn.textContent = (window.LNG && window.LNG.t("form.sent")) || "Sent";
         clearTimeout(sentTimer);
         sentTimer = setTimeout(() => {
-          contactBox.classList.remove("is-sent");
-        }, 2400);
+          submitBtn.classList.remove("is-sent");
+          submitBtn.textContent = (window.LNG && window.LNG.t("form.submit")) || "Send Message";
+          successBox.removeAttribute("data-fs-active");
+        }, 3000);
       }
     });
-    observer.observe(successBox, { attributes: true, attributeFilter: ["data-fs-active", "style", "class", "hidden"] });
+    observer.observe(successBox, { attributes: true, attributeFilter: ["data-fs-active"] });
   }
 });
 
