@@ -218,11 +218,16 @@ document.addEventListener("DOMContentLoaded", function () {
   const contactBox = document.querySelector(".contact-form");
   const form = contactBox ? contactBox.querySelector("form") : null;
   const successBox = contactBox ? contactBox.querySelector("[data-fs-success]") : null;
+  const errorBox = contactBox ? contactBox.querySelector('[data-fs-error=""]') : null;
   const submitBtn = form ? form.querySelector("[data-fs-submit-btn]") : null;
 
   if (!form) return;
 
   form.addEventListener("submit", function () {
+    if (submitBtn) {
+      submitBtn.classList.remove("is-sent");
+      submitBtn.classList.add("is-sending");
+    }
     setTimeout(() => {
       form.reset(); // Clears all inputs and textarea after submission
     }, 100);
@@ -232,19 +237,26 @@ document.addEventListener("DOMContentLoaded", function () {
     let sentTimer = null;
     const observer = new MutationObserver(() => {
       if (successBox.hasAttribute("data-fs-active")) {
-        submitBtn.classList.remove("is-sent");
+        submitBtn.classList.remove("is-sending", "is-sent");
         void submitBtn.offsetWidth;
         submitBtn.classList.add("is-sent");
-        submitBtn.textContent = (window.LNG && window.LNG.t("form.sent")) || "Sent";
         clearTimeout(sentTimer);
         sentTimer = setTimeout(() => {
           submitBtn.classList.remove("is-sent");
-          submitBtn.textContent = (window.LNG && window.LNG.t("form.submit")) || "Send Message";
           successBox.removeAttribute("data-fs-active");
-        }, 3000);
+        }, 3200);
       }
     });
     observer.observe(successBox, { attributes: true, attributeFilter: ["data-fs-active"] });
+
+    if (errorBox) {
+      const errObserver = new MutationObserver(() => {
+        if (errorBox.hasAttribute("data-fs-active")) {
+          submitBtn.classList.remove("is-sending", "is-sent");
+        }
+      });
+      errObserver.observe(errorBox, { attributes: true, attributeFilter: ["data-fs-active"] });
+    }
   }
 });
 

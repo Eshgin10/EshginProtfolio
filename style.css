@@ -2380,52 +2380,133 @@ body.sheet-locked {
   background: rgba(244, 67, 54, 0.1);
 }
 
-@keyframes btnSentPop {
+@keyframes btnSheenSweep {
   0% {
-    transform: scale(0.97);
-  }
-  55% {
-    transform: scale(1.015);
-  }
-  100% {
-    transform: scale(1);
-  }
-}
-
-@keyframes btnCheckIn {
-  0% {
+    transform: translateX(-120%) skewX(-20deg);
     opacity: 0;
-    transform: scale(0.5);
+  }
+  20% {
+    opacity: 1;
   }
   100% {
-    opacity: 1;
-    transform: scale(1);
+    transform: translateX(220%) skewX(-20deg);
+    opacity: 0;
   }
 }
 
-.contact-form [data-fs-submit-btn] {
-  gap: 8px;
-  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, transform 0.2s ease;
+@keyframes checkRingDraw {
+  from {
+    stroke-dashoffset: 64;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
 }
 
-.contact-form [data-fs-submit-btn].is-sent {
+@keyframes checkMarkDraw {
+  from {
+    stroke-dashoffset: 18;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.contact-submit-btn {
+  position: relative;
+  overflow: hidden;
+  padding: 12px 20px;
+  min-height: 46px;
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, transform 0.2s ease;
+}
+
+.contact-submit-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.14), transparent);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.contact-submit-btn .btn-state {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+}
+
+.contact-submit-btn .btn-state-sent {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: translateY(14px);
+  pointer-events: none;
+}
+
+.contact-submit-btn .btn-icon-send {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+}
+
+.contact-submit-btn:hover:not(.is-sending):not(.is-sent) .btn-icon-send {
+  transform: translate(2px, -2px);
+}
+
+.contact-submit-btn.is-sending .btn-icon-send {
+  transform: translate(18px, -18px) scale(0.8);
+  opacity: 0;
+}
+
+.contact-submit-btn.is-sent {
   background-color: var(--bg-surface);
   color: var(--text-primary);
-  border-color: rgba(255, 255, 255, 0.25);
-  box-shadow: 0 0 20px rgba(255, 255, 255, 0.08);
-  animation: btnSentPop 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  border-color: rgba(255, 255, 255, 0.28);
+  box-shadow: 0 0 24px rgba(255, 255, 255, 0.08);
 }
 
-.contact-form [data-fs-submit-btn].is-sent::before {
-  content: '✓';
-  font-size: 14px;
-  line-height: 1;
-  animation: btnCheckIn 0.28s 0.06s cubic-bezier(0.22, 1, 0.36, 1) both;
+.contact-submit-btn.is-sent::after {
+  animation: btnSheenSweep 0.85s 0.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.contact-submit-btn.is-sent .btn-state-default {
+  opacity: 0;
+  transform: translateY(-14px);
+}
+
+.contact-submit-btn.is-sent .btn-state-sent {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.contact-submit-btn .check-ring {
+  stroke-dasharray: 64;
+  stroke-dashoffset: 64;
+}
+
+.contact-submit-btn .check-mark {
+  stroke-dasharray: 18;
+  stroke-dashoffset: 18;
+}
+
+.contact-submit-btn.is-sent .check-ring {
+  animation: checkRingDraw 0.45s 0.08s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.contact-submit-btn.is-sent .check-mark {
+  animation: checkMarkDraw 0.3s 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .contact-form [data-fs-submit-btn].is-sent,
-  .contact-form [data-fs-submit-btn].is-sent::before {
+  .contact-submit-btn::after,
+  .contact-submit-btn.is-sent .check-ring,
+  .contact-submit-btn.is-sent .check-mark {
     animation: none;
+    stroke-dashoffset: 0;
+  }
+  .contact-submit-btn .btn-state,
+  .contact-submit-btn .btn-icon-send {
+    transition: none;
   }
 }

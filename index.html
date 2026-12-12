@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" type="image/jpeg" href="/Images/eshgin-logo.jpg">
     <title data-i18n="doc.title">Eshgin - Portfolio</title>
-    <link rel="stylesheet" href="/style.css?v=20261212-3">
+    <link rel="stylesheet" href="/style.css?v=20261212-4">
 </head>
 
 <body>
@@ -185,8 +185,26 @@
                                 style="color: #f44336; font-size: 12px; margin-top: 4px; display: block;"></span>
                         </div>
 
-                        <button type="submit" class="btn btn-primary" data-fs-submit-btn style="padding: 12px;"
-                            data-i18n="form.submit">Send Message</button>
+                        <button type="submit" class="btn btn-primary contact-submit-btn" data-fs-submit-btn>
+                            <span class="btn-state btn-state-default">
+                                <span class="btn-label" data-i18n="form.submit">Send Message</span>
+                                <svg class="btn-icon-send" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M22 2L11 13"></path>
+                                    <path d="M22 2L15 22L11 13L2 9L22 2Z"></path>
+                                </svg>
+                            </span>
+                            <span class="btn-state btn-state-sent" aria-hidden="true">
+                                <svg class="btn-icon-check" width="17" height="17" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <circle class="check-ring" cx="12" cy="12" r="10"></circle>
+                                    <path class="check-mark" d="M8.5 12.5L11 15L16 9.5"></path>
+                                </svg>
+                                <span class="btn-label" data-i18n="form.sent">Sent</span>
+                            </span>
+                        </button>
                     </form>
                 </div>
             </div>
@@ -299,7 +317,7 @@
     <script src="/projects-data.js?v=20261212"></script>
     <script src="/i18n-projects.js?v=20261124-4"></script>
     <script src="/featured-stage.js?v=20261212"></script>
-    <script src="/app.js?v=20261212-3"></script>
+    <script src="/app.js?v=20261212-4"></script>
     <script src="/globe-lib.js?v=20261112"></script>
     <script src="/globe.js?v=20261112"></script>
     <script>
