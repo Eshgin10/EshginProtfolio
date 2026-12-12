@@ -2355,3 +2355,72 @@ body.sheet-locked {
     height: 380px;
   }
 }
+
+/* Contact form success message box animation */
+@keyframes contactSuccessPop {
+  0% {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.96);
+    box-shadow: 0 0 0 0 rgba(76, 175, 80, 0);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(0) scale(1.02);
+    box-shadow: 0 0 24px 0 rgba(76, 175, 80, 0.28);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    box-shadow: 0 0 12px 0 rgba(76, 175, 80, 0.14);
+  }
+}
+
+@keyframes contactCheckPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.4) rotate(-20deg);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.15) rotate(4deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.contact-form [data-fs-success] {
+  border: 1px solid rgba(76, 175, 80, 0.45);
+  animation: contactSuccessPop 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.contact-form [data-fs-success]::before {
+  content: '✓';
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: rgba(76, 175, 80, 0.22);
+  color: #4CAF50;
+  font-size: 12px;
+  font-weight: 700;
+  vertical-align: middle;
+  animation: contactCheckPop 0.45s 0.12s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.contact-form.is-sent .textarea {
+  border-color: rgba(76, 175, 80, 0.65) !important;
+  box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.16);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-form [data-fs-success],
+  .contact-form [data-fs-success]::before {
+    animation: none;
+  }
+}

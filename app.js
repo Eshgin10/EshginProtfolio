@@ -215,15 +215,32 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 
 document.addEventListener("DOMContentLoaded", function () {
-  const form = document.querySelector(".contact-form form");
+  const contactBox = document.querySelector(".contact-form");
+  const form = contactBox ? contactBox.querySelector("form") : null;
+  const successBox = contactBox ? contactBox.querySelector("[data-fs-success]") : null;
 
   if (!form) return;
 
-  form.addEventListener("submit", function (event) {
+  form.addEventListener("submit", function () {
     setTimeout(() => {
       form.reset(); // Clears all inputs and textarea after submission
     }, 100);
   });
+
+  if (successBox && typeof MutationObserver !== "undefined") {
+    let sentTimer = null;
+    const observer = new MutationObserver(() => {
+      const visible = window.getComputedStyle(successBox).display !== "none";
+      if (visible) {
+        contactBox.classList.add("is-sent");
+        clearTimeout(sentTimer);
+        sentTimer = setTimeout(() => {
+          contactBox.classList.remove("is-sent");
+        }, 2400);
+      }
+    });
+    observer.observe(successBox, { attributes: true, attributeFilter: ["style", "class", "hidden"] });
+  }
 });
 
 // --- Chatbase Client Identification ---
