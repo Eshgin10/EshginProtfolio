@@ -304,10 +304,17 @@ function initGallery() {
     return slider.clientWidth / 2 - (s.offsetLeft + s.offsetWidth / 2);
   };
 
+  const counter = document.getElementById('gallery-counter');
+  const pad2 = (n) => (n < 10 ? '0' + n : '' + n);
+
   function apply(extra, animate) {
     track.style.transition = animate ? '' : 'none';
     track.style.transform = 'translate3d(' + (offsetFor(active) + (extra || 0)) + 'px,0,0)';
     slides.forEach((s, i) => s.classList.toggle('is-active', i === active));
+    if (counter) {
+      const idx = ((active % N) + N) % N + 1;
+      counter.textContent = pad2(idx) + ' / ' + pad2(N);
+    }
   }
 
   let settle = null;
