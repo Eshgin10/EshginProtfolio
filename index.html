@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" type="image/jpeg" href="/Images/eshgin-logo.jpg">
     <title data-i18n="doc.title">Eshgin - Portfolio</title>
-    <link rel="stylesheet" href="/style.css?v=20261212-11">
+    <link rel="stylesheet" href="/style.css?v=20261212-12">
 </head>
 
 <body>
@@ -288,7 +288,22 @@
                     <div class="sheet-actions" id="sheet-actions"></div>
                 </div>
                 <a class="sheet-media" id="sheet-media" target="_blank" rel="noopener"><img id="sheet-img" alt=""></a>
-                <div class="sheet-screens" id="sheet-screens" hidden></div>
+                <div class="sheet-screens-wrap" id="sheet-screens-wrap" hidden>
+                    <div class="sheet-screens" id="sheet-screens"></div>
+                    <div class="sheet-screens-nav" id="sheet-screens-nav">
+                        <button type="button" class="nav-arrow screens-arrow" id="screens-prev" aria-label="Previous" data-i18n-aria="gal.prev">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M19 12H5M12 19l-7-7 7-7"></path>
+                            </svg>
+                        </button>
+                        <span class="gallery-counter" id="screens-counter" aria-live="polite">01 / 01</span>
+                        <button type="button" class="nav-arrow screens-arrow" id="screens-next" aria-label="Next" data-i18n-aria="gal.next">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M5 12h14M12 5l7 7-7 7"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
                 <div class="sheet-cols">
                     <div>
                         <h3 data-i18n="sheet.did">What I did</h3>
@@ -314,7 +329,7 @@
     <script src="/projects-data.js?v=20261212"></script>
     <script src="/i18n-projects.js?v=20261124-4"></script>
     <script src="/featured-stage.js?v=20261212"></script>
-    <script src="/app.js?v=20261212-7"></script>
+    <script src="/app.js?v=20261212-8"></script>
     <script src="/globe-lib.js?v=20261112"></script>
     <script src="/globe.js?v=20261112"></script>
     <script>

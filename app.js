@@ -538,12 +538,15 @@ function initFeatured() {
     }));
     awards.hidden = !(p.awards && p.awards.length);
 
-    // Phone-app projects show their screens in a row instead of one wide screenshot.
+    // Multi-screen projects show a responsive swipeable/navigable row instead of one wide screenshot.
     const media = $('sheet-media');
+    const screensWrap = $('sheet-screens-wrap');
     const screens = $('sheet-screens');
+    const screensNav = $('sheet-screens-nav');
     const hasScreens = !!(p.screens && p.screens.length);
     media.hidden = hasScreens;
-    screens.hidden = !hasScreens;
+    if (screensWrap) screensWrap.hidden = !hasScreens;
+    if (screensNav) screensNav.hidden = !(p.screens && p.screens.length > 1);
     screens.replaceChildren(...(p.screens || []).map((s) => {
       const im = document.createElement('img');
       im.src = s.src;
@@ -551,6 +554,8 @@ function initFeatured() {
       im.loading = 'lazy';
       return im;
     }));
+    screens.scrollLeft = 0;
+    if (typeof updateScreensCounter === 'function') updateScreensCounter();
     if (!hasScreens) {
       const img = $('sheet-img');
       img.src = p.image;
@@ -740,7 +745,53 @@ function initFeatured() {
     window.addEventListener('pointerup', up);
     window.addEventListener('pointercancel', up);
   };
-  dragScroll($('sheet-screens'));
+  const screensEl = $('sheet-screens');
+  const screensCounter = $('screens-counter');
+  const screensPrev = $('screens-prev');
+  const screensNext = $('screens-next');
+  const pad2 = (n) => (n < 10 ? '0' + n : '' + n);
+
+  function getActiveScreenIndex() {
+    if (!screensEl) return 0;
+    const imgs = Array.from(screensEl.children);
+    if (!imgs.length) return 0;
+    const left = screensEl.scrollLeft;
+    let best = 0;
+    let bestDist = Infinity;
+    imgs.forEach((im, idx) => {
+      const dist = Math.abs(im.offsetLeft - left);
+      if (dist < bestDist) {
+        bestDist = dist;
+        best = idx;
+      }
+    });
+    return best;
+  }
+
+  function updateScreensCounter() {
+    if (!screensEl || !screensCounter) return;
+    const total = screensEl.children.length;
+    if (!total) return;
+    const idx = getActiveScreenIndex();
+    screensCounter.textContent = pad2(idx + 1) + ' / ' + pad2(total);
+    if (screensPrev) screensPrev.disabled = idx <= 0;
+    if (screensNext) screensNext.disabled = idx >= total - 1;
+  }
+
+  function scrollToScreen(idx) {
+    if (!screensEl) return;
+    const imgs = Array.from(screensEl.children);
+    if (!imgs.length) return;
+    const clamped = Math.max(0, Math.min(imgs.length - 1, idx));
+    screensEl.scrollTo({ left: imgs[clamped].offsetLeft, behavior: 'smooth' });
+  }
+
+  if (screensEl) {
+    dragScroll(screensEl);
+    screensEl.addEventListener('scroll', updateScreensCounter, { passive: true });
+  }
+  if (screensPrev) screensPrev.addEventListener('click', () => scrollToScreen(getActiveScreenIndex() - 1));
+  if (screensNext) screensNext.addEventListener('click', () => scrollToScreen(getActiveScreenIndex() + 1));
 
   const step = (d) => render((current + d + projects.length) % projects.length);
 

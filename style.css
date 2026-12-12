@@ -1891,6 +1891,8 @@ body.sheet-locked {
 }
 
 .sheet-awards[hidden],
+.sheet-screens-wrap[hidden],
+.sheet-screens-nav[hidden],
 .sheet-screens[hidden],
 .sheet-qr[hidden],
 .sheet-media[hidden] {
@@ -1913,22 +1915,62 @@ body.sheet-locked {
   color: #f5c451;
 }
 
+.sheet-screens-wrap {
+  margin-top: 40px;
+}
+
 .sheet-screens {
   display: flex;
-  gap: 20px;
-  margin-top: 40px;
+  align-items: center;
+  gap: 16px;
   padding: 0;
   overflow-x: auto;
   background: none;
   border-radius: 0;
-  scroll-snap-type: x proximity;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  cursor: grab;
+  user-select: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.sheet-screens::-webkit-scrollbar {
+  display: none;
+}
+
+.sheet-screens.is-dragging {
+  cursor: grabbing;
+  scroll-snap-type: none;
+  scroll-behavior: auto;
 }
 
 .sheet-screens img {
   flex: 0 0 auto;
-  height: min(560px, 70vh);
   width: auto;
+  height: auto;
+  max-width: min(860px, 88%);
+  max-height: min(500px, 62vh);
+  object-fit: contain;
+  border-radius: 12px;
+  border: 1px solid var(--border-subtle);
+  background: #0a0a0a;
   scroll-snap-align: start;
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+
+.sheet-screens-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.screens-arrow {
+  width: 38px;
+  height: 38px;
 }
 
 .sheet-qr {
@@ -1952,34 +1994,18 @@ body.sheet-locked {
 }
 
 @media (max-width: 768px) {
+  .sheet-screens-wrap {
+    margin-top: 32px;
+  }
+
   .sheet-screens {
-    margin-top: 36px;
+    gap: 12px;
   }
 
   .sheet-screens img {
-    height: 420px;
+    max-width: calc(100% - 28px);
+    max-height: 52vh;
   }
-}
-
-/* Sideways rows: no visible scrollbar, drag or swipe to move */
-.sheet-screens {
-  scrollbar-width: none;
-  cursor: grab;
-  user-select: none;
-  scroll-snap-type: none;
-}
-
-.sheet-screens::-webkit-scrollbar {
-  display: none;
-}
-
-.sheet-screens.is-dragging {
-  cursor: grabbing;
-}
-
-.sheet-screens img {
-  -webkit-user-drag: none;
-  pointer-events: none;
 }
 
 /* Sheet: the story */
