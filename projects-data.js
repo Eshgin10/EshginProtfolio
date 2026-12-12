@@ -416,33 +416,5 @@ window.PROJECTS.unshift(
     details: ['Type: Insights tool', 'Format: Web app', 'Hosting: Render', 'Status: Live'],
     live: 'https://insight-desk-v35h.onrender.com/',
     source: 'https://github.com/Eshgin10/InsightDesk'
-  },
-  {
-    group: 'featured',
-    slug: 'workflow-automation',
-    title: 'Workflow Automation',
-    subtitle: 'Google Sheets and Gmail Automation',
-    year: '2026',
-    tags: ['Automation', 'Integration'],
-    image: '/Images/workflow-automation.png',
-    summary: 'An automated scenario connecting Google Sheets and Gmail.',
-    did: ['Workflow design', 'Integration setup', 'Automation logic', 'Testing'],
-    details: ['Type: Automation', 'Format: Scenario', 'Platform: Make', 'Status: Live'],
-    live: 'https://eu1.make.com/public/shared-scenario/uCMLRIhjqdF/integration-google-sheets-gmail-tools',
-    source: ''
-  },
-  {
-    group: 'featured',
-    slug: 'attendance-tracker',
-    title: 'Attendance Tracker',
-    subtitle: 'Attendance Tracking App',
-    year: '2026',
-    tags: ['Full-stack', 'Web App'],
-    image: '/Images/attendance-tracker.png',
-    summary: 'A web app for tracking attendance.',
-    did: ['Interface design', 'Front-end build', 'Back-end & data', 'Deployment'],
-    details: ['Type: Tracker', 'Format: Web app', 'Hosting: Vercel', 'Status: Live'],
-    live: 'https://attendo-two.vercel.app/',
-    source: 'https://github.com/Eshgin10/Attendo'
   }
 );
