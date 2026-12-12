@@ -2321,10 +2321,6 @@ body.sheet-locked {
   height: 100%;
 }
 
-.navbar > .lang-switch {
-  margin-left: 16px;
-}
-
 @media (max-width: 768px) {
   .navbar > .lang-switch {
     margin-left: auto;
