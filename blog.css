@@ -44,12 +44,6 @@
     justify-content: space-between;
 }
 
-.blog-list article:hover {
-    transform: translateY(-8px);
-    border-color: var(--text-muted);
-    background: #1a1a1a;
-}
-
 .blog-list article h2 {
     font-size: 24px;
     /* Reduced from 28px */
