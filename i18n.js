@@ -271,8 +271,8 @@
   }
 
   function buildSwitch() {
-    var links = document.querySelector('.nav-links');
-    if (!links || links.querySelector('.lang-switch')) return;
+    var nav = document.querySelector('.navbar');
+    if (!nav || nav.querySelector('.lang-switch')) return;
     var box = document.createElement('div');
     box.className = 'lang-switch';
     box.setAttribute('role', 'group');
@@ -286,8 +286,8 @@
       b.addEventListener('click', function () { set(x[0]); });
       box.appendChild(b);
     });
-    var blogBtn = links.querySelector('.btn');
-    if (blogBtn) links.insertBefore(box, blogBtn); else links.appendChild(box);
+    var burger = nav.querySelector('.burger-menu');
+    if (burger) nav.insertBefore(box, burger); else nav.appendChild(box);
   }
 
   window.I18N = {

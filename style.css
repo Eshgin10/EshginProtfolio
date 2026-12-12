@@ -199,6 +199,7 @@ section {
   /* Reduced from 1.5rem */
   display: flex;
   align-items: center;
+  margin-right: auto;
 }
 
 .brand-logo {
@@ -2271,19 +2272,25 @@ body.sheet-locked {
   height: 100%;
 }
 
+.navbar > .lang-switch {
+  margin-left: 16px;
+}
+
 @media (max-width: 768px) {
-  .nav-links .lang-switch {
-    margin-top: 8px;
+  .navbar > .lang-switch {
+    margin-left: auto;
+    margin-right: 8px;
   }
 
   .lang-switch button {
-    font-size: 14px;
-    padding: 8px 14px 8px 10px;
+    font-size: 12px;
+    gap: 5px;
+    padding: 4px 8px 4px 6px;
   }
 
   .lang-switch .flag {
-    width: 24px;
-    height: 16px;
+    width: 16px;
+    height: 11px;
   }
 }
 
