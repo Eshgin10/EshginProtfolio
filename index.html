@@ -314,12 +314,45 @@
     <script src="/projects-data.js?v=20261212"></script>
     <script src="/i18n-projects.js?v=20261124-4"></script>
     <script src="/featured-stage.js?v=20261212"></script>
-    <script src="/app.js?v=20261212-5"></script>
+    <script src="/app.js?v=20261212-6"></script>
     <script src="/globe-lib.js?v=20261112"></script>
     <script src="/globe.js?v=20261112"></script>
     <script>
         window.formspree = window.formspree || function () { (formspree.q = formspree.q || []).push(arguments); };
-        formspree('initForm', { formElement: '#contact-form', formId: 'mwlkzzzo' });
+        formspree('initForm', {
+            formElement: '#contact-form',
+            formId: 'mwlkzzzo',
+            disable: function (ctx) {
+                ctx.form.setAttribute('aria-busy', 'true');
+                var btn = ctx.form.querySelector('[data-fs-submit-btn]');
+                if (btn) {
+                    btn.disabled = true;
+                    btn.classList.remove('is-sent');
+                    btn.classList.add('is-sending');
+                }
+            },
+            enable: function (ctx) {
+                ctx.form.removeAttribute('aria-busy');
+                var btn = ctx.form.querySelector('[data-fs-submit-btn]');
+                if (btn) {
+                    btn.disabled = false;
+                    btn.classList.remove('is-sending');
+                }
+            },
+            onSuccess: function (ctx) {
+                ctx.form.reset();
+                var btn = ctx.form.querySelector('[data-fs-submit-btn]');
+                if (btn) {
+                    btn.classList.remove('is-sending', 'is-sent');
+                    void btn.offsetWidth;
+                    btn.classList.add('is-sent');
+                    clearTimeout(btn._sentTimer);
+                    btn._sentTimer = setTimeout(function () {
+                        btn.classList.remove('is-sent');
+                    }, 4200);
+                }
+            }
+        });
     </script>
     <script src="https://unpkg.com/@formspree/ajax@1" defer></script>
 </body>
