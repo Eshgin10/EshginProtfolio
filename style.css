@@ -2380,85 +2380,159 @@ body.sheet-locked {
   background: rgba(244, 67, 54, 0.1);
 }
 
+@keyframes planeOrbitReturn {
+  0% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+    opacity: 1;
+  }
+  22% {
+    transform: translate(80px, -22px) rotate(-14deg) scale(0.86);
+    opacity: 0;
+  }
+  23% {
+    transform: translate(-185px, 6px) rotate(10deg) scale(0.8);
+    opacity: 0;
+  }
+  38% {
+    transform: translate(-92px, 2px) rotate(6deg) scale(0.86);
+    opacity: 0.42;
+  }
+  56% {
+    transform: translate(-16px, -2px) rotate(-3deg) scale(0.96);
+    opacity: 0.92;
+  }
+  70% {
+    transform: translate(2px, -1px) rotate(2deg) scale(1.02);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(0, 0) rotate(0deg) scale(0.9);
+    opacity: 1;
+  }
+}
+
+@keyframes planeRingDraw {
+  0% {
+    stroke-dashoffset: 76;
+    opacity: 0;
+    transform: scale(0.84) rotate(-90deg);
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+    transform: scale(1) rotate(-90deg);
+  }
+}
+
 @keyframes btnSheenSweep {
   0% {
     transform: translateX(-120%) skewX(-20deg);
     opacity: 0;
   }
-  20% {
+  25% {
     opacity: 1;
   }
   100% {
-    transform: translateX(220%) skewX(-20deg);
+    transform: translateX(240%) skewX(-20deg);
     opacity: 0;
-  }
-}
-
-@keyframes checkRingDraw {
-  from {
-    stroke-dashoffset: 64;
-  }
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
-@keyframes checkMarkDraw {
-  from {
-    stroke-dashoffset: 18;
-  }
-  to {
-    stroke-dashoffset: 0;
   }
 }
 
 .contact-submit-btn {
   position: relative;
   overflow: hidden;
-  padding: 12px 20px;
-  min-height: 46px;
-  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, transform 0.2s ease;
+  padding: 12px 22px;
+  min-height: 48px;
+  gap: 10px;
+  isolation: isolate;
+  transition: background-color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .contact-submit-btn::after {
   content: '';
   position: absolute;
   inset: 0;
-  width: 45%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.14), transparent);
+  width: 42%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.12), transparent);
   opacity: 0;
   pointer-events: none;
+  z-index: 3;
 }
 
-.contact-submit-btn .btn-state {
+/* Text sits above the returning plane so the plane glides behind it */
+.contact-submit-btn .btn-text-wrap {
+  position: relative;
+  z-index: 2;
+  display: inline-grid;
+  place-items: center;
+  overflow: hidden;
+  height: 22px;
+  line-height: 22px;
+}
+
+.contact-submit-btn .btn-label {
+  grid-area: 1 / 1;
+  white-space: nowrap;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.4s ease,
+    filter 0.4s ease;
+}
+
+.contact-submit-btn .btn-label-confirmed {
+  opacity: 0;
+  transform: translateY(105%);
+  filter: blur(2px);
+}
+
+/* Plane & ring sit at z-index 1 so the plane passes behind the text */
+.contact-submit-btn .plane-wrap {
+  position: relative;
+  z-index: 1;
+  width: 28px;
+  height: 28px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+  flex-shrink: 0;
 }
 
-.contact-submit-btn .btn-state-sent {
+.contact-submit-btn .plane-ring {
   position: absolute;
   inset: 0;
-  opacity: 0;
-  transform: translateY(14px);
+  width: 28px;
+  height: 28px;
   pointer-events: none;
 }
 
+.contact-submit-btn .plane-ring-circle {
+  stroke-dasharray: 76;
+  stroke-dashoffset: 76;
+  opacity: 0;
+  transform-origin: 14px 14px;
+  transform: rotate(-90deg);
+}
+
 .contact-submit-btn .btn-icon-send {
-  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+  position: relative;
+  display: block;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .contact-submit-btn:hover:not(.is-sending):not(.is-sent) .btn-icon-send {
-  transform: translate(2px, -2px);
+  transform: translate(2px, -2px) rotate(-4deg);
 }
 
 .contact-submit-btn.is-sending .btn-icon-send {
-  transform: translate(18px, -18px) scale(0.8);
-  opacity: 0;
+  transform: translate(6px, -4px) rotate(-8deg);
 }
 
+/* Sent / Confirmed state */
 .contact-submit-btn.is-sent {
   background-color: var(--bg-surface);
   color: var(--text-primary);
@@ -2467,45 +2541,42 @@ body.sheet-locked {
 }
 
 .contact-submit-btn.is-sent::after {
-  animation: btnSheenSweep 0.85s 0.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: btnSheenSweep 0.9s 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-.contact-submit-btn.is-sent .btn-state-default {
+.contact-submit-btn.is-sent .btn-label-send {
   opacity: 0;
-  transform: translateY(-14px);
+  transform: translateY(-105%);
+  filter: blur(2px);
+  transition-delay: 0.28s;
 }
 
-.contact-submit-btn.is-sent .btn-state-sent {
+.contact-submit-btn.is-sent .btn-label-confirmed {
   opacity: 1;
   transform: translateY(0);
+  filter: blur(0);
+  transition-delay: 0.34s;
 }
 
-.contact-submit-btn .check-ring {
-  stroke-dasharray: 64;
-  stroke-dashoffset: 64;
+.contact-submit-btn.is-sent .btn-icon-send {
+  animation: planeOrbitReturn 1.05s cubic-bezier(0.4, 0, 0.2, 1) forwards;
 }
 
-.contact-submit-btn .check-mark {
-  stroke-dasharray: 18;
-  stroke-dashoffset: 18;
-}
-
-.contact-submit-btn.is-sent .check-ring {
-  animation: checkRingDraw 0.45s 0.08s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-.contact-submit-btn.is-sent .check-mark {
-  animation: checkMarkDraw 0.3s 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+.contact-submit-btn.is-sent .plane-ring-circle {
+  animation: planeRingDraw 0.62s 0.76s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .contact-submit-btn::after,
-  .contact-submit-btn.is-sent .check-ring,
-  .contact-submit-btn.is-sent .check-mark {
+  .contact-submit-btn.is-sent .btn-icon-send,
+  .contact-submit-btn.is-sent .plane-ring-circle {
     animation: none;
-    stroke-dashoffset: 0;
   }
-  .contact-submit-btn .btn-state,
+  .contact-submit-btn.is-sent .plane-ring-circle {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  .contact-submit-btn .btn-label,
   .contact-submit-btn .btn-icon-send {
     transition: none;
   }

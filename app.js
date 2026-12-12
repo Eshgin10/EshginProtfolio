@@ -244,7 +244,7 @@ document.addEventListener("DOMContentLoaded", function () {
         sentTimer = setTimeout(() => {
           submitBtn.classList.remove("is-sent");
           successBox.removeAttribute("data-fs-active");
-        }, 3200);
+        }, 4200);
       }
     });
     observer.observe(successBox, { attributes: true, attributeFilter: ["data-fs-active"] });
