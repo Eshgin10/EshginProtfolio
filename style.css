@@ -2413,7 +2413,7 @@ body.sheet-locked {
 
 @keyframes planeRingDraw {
   0% {
-    stroke-dashoffset: 76;
+    stroke-dashoffset: 67;
     opacity: 0;
     transform: scale(0.84) rotate(-90deg);
   }
@@ -2427,42 +2427,15 @@ body.sheet-locked {
   }
 }
 
-@keyframes btnSheenSweep {
-  0% {
-    transform: translateX(-120%) skewX(-20deg);
-    opacity: 0;
-  }
-  25% {
-    opacity: 1;
-  }
-  100% {
-    transform: translateX(240%) skewX(-20deg);
-    opacity: 0;
-  }
-}
-
 .contact-submit-btn {
   position: relative;
   overflow: hidden;
-  padding: 12px 22px;
-  min-height: 48px;
-  gap: 10px;
+  padding: 10px 18px;
+  gap: 8px;
   isolation: isolate;
   transition: background-color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
     color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.contact-submit-btn::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  width: 42%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.12), transparent);
-  opacity: 0;
-  pointer-events: none;
-  z-index: 3;
+    border-color 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* Text sits above the returning plane so the plane glides behind it */
@@ -2472,8 +2445,8 @@ body.sheet-locked {
   display: inline-grid;
   place-items: center;
   overflow: hidden;
-  height: 22px;
-  line-height: 22px;
+  height: 20px;
+  line-height: 20px;
 }
 
 .contact-submit-btn .btn-label {
@@ -2494,8 +2467,8 @@ body.sheet-locked {
 .contact-submit-btn .plane-wrap {
   position: relative;
   z-index: 1;
-  width: 28px;
-  height: 28px;
+  width: 22px;
+  height: 22px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -2505,16 +2478,16 @@ body.sheet-locked {
 .contact-submit-btn .plane-ring {
   position: absolute;
   inset: 0;
-  width: 28px;
-  height: 28px;
+  width: 22px;
+  height: 22px;
   pointer-events: none;
 }
 
 .contact-submit-btn .plane-ring-circle {
-  stroke-dasharray: 76;
-  stroke-dashoffset: 76;
+  stroke-dasharray: 67;
+  stroke-dashoffset: 67;
   opacity: 0;
-  transform-origin: 14px 14px;
+  transform-origin: 12px 12px;
   transform: rotate(-90deg);
 }
 
@@ -2537,11 +2510,6 @@ body.sheet-locked {
   background-color: var(--bg-surface);
   color: var(--text-primary);
   border-color: rgba(255, 255, 255, 0.28);
-  box-shadow: 0 0 24px rgba(255, 255, 255, 0.08);
-}
-
-.contact-submit-btn.is-sent::after {
-  animation: btnSheenSweep 0.9s 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .contact-submit-btn.is-sent .btn-label-send {
@@ -2567,7 +2535,6 @@ body.sheet-locked {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .contact-submit-btn::after,
   .contact-submit-btn.is-sent .btn-icon-send,
   .contact-submit-btn.is-sent .plane-ring-circle {
     animation: none;
