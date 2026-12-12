@@ -358,8 +358,6 @@ window.initFeaturedStage = function (stageEl, rows) {
       }
     }
 
-    row.addEventListener('pointerenter', () => { item.hoverTarget = 1; });
-    row.addEventListener('pointerleave', () => { item.hoverTarget = 0; });
     row.addEventListener('focus', () => { item.hoverTarget = 1; });
     row.addEventListener('blur', () => { item.hoverTarget = 0; });
 
