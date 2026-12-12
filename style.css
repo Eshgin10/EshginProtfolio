@@ -1633,6 +1633,8 @@ body.sheet-locked {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 16px;
+  padding: 6px 4px 16px;
   font-family: var(--font-mono);
   font-size: 13px;
   text-transform: uppercase;
@@ -1640,23 +1642,35 @@ body.sheet-locked {
 }
 
 .sheet-year {
-  color: var(--text-muted);
+  color: var(--text-secondary);
 }
 
 .sheet-close {
-  background: none;
-  border: none;
-  padding: 8px 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 999px;
+  padding: 10px 18px;
   font: inherit;
+  font-weight: 500;
   text-transform: inherit;
   letter-spacing: inherit;
   color: var(--text-primary);
   cursor: pointer;
-  transition: opacity 0.2s ease;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.sheet-close span[aria-hidden="true"] {
+  font-size: 18px;
+  line-height: 1;
 }
 
 .sheet-close:hover {
-  opacity: 0.6;
+  background: var(--text-primary);
+  color: var(--bg-primary);
+  border-color: var(--text-primary);
 }
 
 .sheet-title {
@@ -1832,7 +1846,11 @@ body.sheet-locked {
   }
 
   .sheet-inner {
-    padding: 24px 20px 56px;
+    padding: 28px 24px 56px;
+  }
+
+  .sheet-close {
+    padding: 9px 16px;
   }
 
   .sheet-title {
