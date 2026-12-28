@@ -218,7 +218,7 @@ window.PROJECTS.unshift(
         ]
       }
     ],
-    live: 'https://utopia-uos.github.io/uos-landing-page/',
+    live: 'https://utopia-landing.eshginpersonal.workers.dev/',
     source: 'https://github.com/Eshgin10/uos-desktop-app'
   },
   {
