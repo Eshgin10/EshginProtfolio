@@ -3,6 +3,20 @@
 window.PROJECTS = [
   {
     group: 'gallery',
+    slug: 'folio',
+    title: 'Folio One',
+    subtitle: 'AI Voice Recorder',
+    year: '2026',
+    tags: ['Web Design', 'Front-end'],
+    image: '/Images/folio.png',
+    summary: 'An interactive product concept for a pocket recorder that turns speech into notes and tasks.',
+    did: ['Product concept', 'Landing page design', 'Responsive front-end', 'Interaction design'],
+    details: ['Type: AI voice recorder concept', 'Format: Landing page', 'Hosting: GitHub Pages', 'Status: Live'],
+    live: 'https://eshgin10.github.io/Folio/',
+    source: 'https://github.com/Eshgin10/Folio'
+  },
+  {
+    group: 'gallery',
     slug: 'military-ai',
     title: 'Military AI Ops',
     subtitle: 'AI Enterprise Solutions',
