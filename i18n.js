@@ -6,9 +6,7 @@
       'doc.work': 'Eshgin - Work',
       'nav.work': 'Work',
       'doc.title': 'Eshgin - Portfolio',
-      'doc.blog': 'Eshgin - Blog',
       'nav.featured': 'Featured',
-      'nav.gallery': 'Gallery',
       'nav.contact': 'Contact',
       'nav.blog': 'Blog',
       'lang.label': 'Language',
@@ -45,7 +43,6 @@
       'footer.tag': 'Software engineer in Riga, Latvia.<br>Designing and building web apps.',
       'footer.nav': 'Navigation',
       'footer.featured': 'Featured Work',
-      'footer.gallery': 'Gallery',
       'footer.contact': 'Contact',
       'footer.blog': 'Blog',
       'footer.credit': 'Created by Eshgin Shikhmammadov',
@@ -59,18 +56,13 @@
       'sheet.qr': 'Scan to open the live app on your phone',
       'sheet.qrAlt': 'QR code to open the app on your phone',
       'sheet.open': 'Open',
-      'blog.label': 'Notebook',
-      'blog.heading': 'Notes on what I build and learn.',
-      'blog.read': 'Read post',
-      'blog.back': 'back to notebook'
+      'blog.read': 'Read post'
     },
     az: {
       'doc.work': 'Eşqin — İşlərim',
       'nav.work': 'İşlərim',
       'doc.title': 'Eşqin — Portfolio',
-      'doc.blog': 'Eşqin — Bloq',
       'nav.featured': 'Seçilmiş işlər',
-      'nav.gallery': 'Qalereya',
       'nav.contact': 'Əlaqə',
       'nav.blog': 'Bloq',
       'lang.label': 'Dil',
@@ -107,7 +99,6 @@
       'footer.tag': 'Riqada yaşayan proqram mühəndisi.<br>Müasir veb məhsullar hazırlayıram.',
       'footer.nav': 'Bölmələr',
       'footer.featured': 'Seçilmiş işlər',
-      'footer.gallery': 'Qalereya',
       'footer.contact': 'Əlaqə',
       'footer.blog': 'Bloq',
       'footer.credit': 'Eşqin Şıxməmmədov tərəfindən hazırlanıb',
@@ -121,10 +112,7 @@
       'sheet.qr': 'Tətbiqi telefonunuzda açmaq üçün skan edin',
       'sheet.qrAlt': 'Tətbiqi telefonda açmaq üçün QR kod',
       'sheet.open': 'Aç',
-      'blog.label': 'Qeydlər',
-      'blog.heading': 'Təcrübələr, fikirlər və texnoloji qeydlər.',
-      'blog.read': 'Oxu',
-      'blog.back': 'qeydlərə qayıt'
+      'blog.read': 'Oxu'
     }
   };
 

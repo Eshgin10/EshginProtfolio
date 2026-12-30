@@ -7,6 +7,7 @@
     <link rel="icon" type="image/jpeg" href="/Images/eshgin-logo.jpg">
     <title data-i18n="doc.title">Eshgin - Portfolio</title>
     <link rel="stylesheet" href="/style.css?v=pages1">
+    <link rel="stylesheet" href="/blog.css?v=inline1">
 </head>
 
 <body>
@@ -17,7 +18,6 @@
         </a>
         <div class="nav-links">
             <a href="#Blog" class="nav-link" data-i18n="nav.blog">Blog</a>
-            <a href="work.html#Projects" class="nav-link" data-i18n="nav.gallery">Gallery</a>
             <a href="#Contact" class="nav-link" data-i18n="nav.contact">Contact</a>
             <a href="work.html" class="btn btn-primary" style="margin-left: 16px;" data-i18n="nav.work">Work</a>
         </div>
@@ -71,18 +71,24 @@
             </div>
         </section>
 
-        <section id="Blog" class="notebook container" aria-labelledby="notes-title">
+        <section id="Blog" class="container" aria-label="Blog" data-i18n-aria="nav.blog">
+            <div id="post-previews">
             <div class="notes-head">
-                <div>
-                    <span class="section-label" data-i18n="nav.blog">Blog</span>
-                    <h2 class="projects-heading" id="notes-title" data-i18n="blog.heading">Notes on what I build and learn.</h2>
-                </div>
+                <h2 class="projects-heading" id="notes-title" data-i18n="nav.blog">Blog</h2>
                 <div class="notes-controls">
                     <button class="nav-arrow" type="button" id="notes-prev" aria-controls="notes-track" aria-label="Previous" data-i18n-aria="gal.prev"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
                     <button class="nav-arrow" type="button" id="notes-next" aria-controls="notes-track" aria-label="Next" data-i18n-aria="gal.next"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
                 </div>
             </div>
             <div id="notes-track" aria-labelledby="notes-title" role="region" tabindex="0"></div>
+            </div>
+            <article id="post-reader" aria-labelledby="post-heading" hidden>
+                <a class="return-blog" href="#Blog">← <span data-i18n="nav.blog">Blog</span></a>
+                <h2 id="post-heading" tabindex="-1"></h2>
+                <div class="note-date"></div>
+                <div class="post-body"></div>
+                <a class="return-blog" href="#Blog">← <span data-i18n="nav.blog">Blog</span></a>
+            </article>
         </section>
 
         <!-- Travel map -->
@@ -212,7 +218,6 @@
                     <p class="nav-col-label" data-i18n="footer.nav">Navigation</p>
                     <ul class="footer-nav-list">
                         <li><a href="work.html" data-i18n="footer.featured">Featured Work</a></li>
-                        <li><a href="work.html#Projects" data-i18n="footer.gallery">Gallery</a></li>
                         <li><a href="#Contact" data-i18n="footer.contact">Contact</a></li>
                         <li><a href="#Blog" data-i18n="footer.blog">Blog</a></li>
                     </ul>
@@ -225,10 +230,10 @@
         </div>
     </footer>
 
-    <script src="/i18n.js?v=pages1"></script>
+    <script src="/i18n.js?v=inline1"></script>
     <script src="/app.js?v=pages1"></script>
     <script src="/blog-az.js?v=20261124"></script>
-    <script src="/blog.js?v=pages2"></script>
+    <script src="/blog.js?v=inline1"></script>
     <script src="/globe-lib.js?v=20261112"></script>
     <script src="/globe.js?v=20261112"></script>
     <script>

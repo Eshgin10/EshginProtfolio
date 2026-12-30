@@ -1,50 +1,7 @@
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title data-i18n="doc.blog">Eshgin - Blog</title>
-    <link rel="icon" type="image/jpeg" href="/Images/eshgin-logo.jpg">
-    <link rel="stylesheet" href="/style.css?v=pages1">
-    <link rel="stylesheet" href="/blog.css?v=20261212-2">
-</head>
-
-<body>
-    <nav class="navbar">
-        <div class="nav-logo" onclick="window.location.href='index.html'" style="cursor: pointer;">
-            <img class="brand-logo" src="/Images/eshgin-logo.jpg" width="44" height="44" alt="">
-            Eshgin
-        </div>
-        <div class="nav-links">
-            <a href="index.html#Blog" class="nav-link" data-i18n="nav.blog">Blog</a>
-            <a href="work.html#Projects" class="nav-link" data-i18n="nav.gallery">Gallery</a>
-            <a href="index.html#Contact" class="nav-link" data-i18n="nav.contact">Contact</a>
-            <a href="work.html" class="btn btn-primary" style="margin-left: 16px;" data-i18n="nav.work">Work</a>
-        </div>
-        <div class="burger-menu">
-            <div class="burger-line"></div>
-            <div class="burger-line"></div>
-            <div class="burger-line"></div>
-        </div>
-    </nav>
-
-    <main class="blog-container">
-        <header class="blog-header">
-            <span class="section-label" data-i18n="blog.label">Notebook</span>
-            <h1 class="display-heading" data-i18n="blog.heading">Notes on what I build and learn.</h1>
-        </header>
-
-        <section class="blog-list" id="blog-list">
-            <!-- Blog posts will be dynamically inserted here -->
-        </section>
-
-    </main>
-
-    <script src="/i18n.js?v=pages1"></script>
-    <script src="/app.js?v=pages1"></script>
-    <script src="/blog-az.js?v=20261124"></script>
-    <script src="/blog.js?v=pages2"></script>
-</body>
-
-</html>
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<title>Eshgin – Blog</title>
+<script>location.replace('./' + (location.hash || '#Blog'))</script>
+<noscript><meta http-equiv="refresh" content="0;url=./#Blog"></noscript>
+</head><body><a href="./#Blog">Blog</a></body></html>

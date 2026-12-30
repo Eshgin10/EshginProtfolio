@@ -63,44 +63,7 @@ function localPost(post) {
   return LNG.lang === 'az' && az ? Object.assign({}, post, az) : post;
 }
 
-function renderBlogList() {
-  const blogList = document.getElementById("blog-list");
-  if (!blogList) return;
-
-  blogList.innerHTML = '';
-  blogPosts.forEach((raw, index) => {
-    const post = localPost(raw);
-    const article = document.createElement("article");
-    article.innerHTML = `
-            <span class="date">${post.date}</span>
-            <h2>${post.title}</h2>
-            <p>${post.summary}</p>
-            <a href="#${post.slug}" class="read-more">
-                ${LNG.t('blog.read')} <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"></path></svg>
-            </a>
-        `;
-    blogList.appendChild(article);
-  });
-}
-
-function postMarkup(post) {
-  return `
-      <section class="blog-post">
-          <a href="blog.html" class="back-link">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"></path></svg>
-              ${LNG.t('blog.back')}
-          </a>
-          <span class="date">${post.date}</span>
-          <h1>${post.title}</h1>
-          <div class="blog-content">
-              ${post.content}
-          </div>
-      </section>
-    `;
-}
-
-
-function initNotebook() {
+function initBlog() {
   const track = document.getElementById('notes-track');
   if (!track) return;
   const previous = document.getElementById('notes-prev');
@@ -108,7 +71,7 @@ function initNotebook() {
   const links = blogPosts.map((raw, index) => {
     const link = document.createElement('a');
     link.className = 'note-card';
-    link.href = 'blog.html#' + raw.slug;
+    link.href = '#' + raw.slug;
     const cover = raw.slug === 'studying-at-rtu' ? 'campus' : 'code';
     link.innerHTML = '<div class="note-cover" aria-hidden="true"><img src="/Images/note-' + cover + '.svg" alt=""></div>' +
       '<div class="note-copy"><span class="note-date"></span><h3></h3><p></p><span class="note-read"></span></div>';
@@ -121,7 +84,7 @@ function initNotebook() {
       link.querySelector('.note-date').textContent = post.date;
       link.querySelector('h3').textContent = post.title;
       link.querySelector('p').textContent = post.summary;
-      link.querySelector('.note-read').textContent = LNG.t('blog.read') + '  ↗';
+      link.querySelector('.note-read').textContent = LNG.t('blog.read') + '  →';
     });
   }
   function update() {
@@ -143,34 +106,49 @@ function initNotebook() {
   });
   track.addEventListener('scroll', update, {passive:true});
   new ResizeObserver(update).observe(track);
-  window.addEventListener('langchange', translate);
+  const reader = document.getElementById('post-reader');
+  const previews = document.getElementById('post-previews');
+  const heading = document.getElementById('post-heading');
+  let current = -1;
+
+  function renderArticle() {
+    const post = localPost(blogPosts[current]);
+    heading.textContent = post.title;
+    reader.querySelector('.note-date').textContent = post.date;
+    reader.querySelector('.post-body').innerHTML = post.content;
+    document.title = post.title + ' — Eshgin';
+  }
+
+  function route() {
+    if (location.hash === '#Projects') return location.replace('work.html#Projects');
+    if (location.hash === '#FeaturedProjects') return location.replace('work.html');
+    const previousPost = current;
+    current = blogPosts.findIndex(post => '#' + post.slug === location.hash);
+    reader.hidden = current < 0;
+    previews.hidden = current >= 0;
+    if (current >= 0) {
+      renderArticle();
+      heading.focus({preventScroll:true});
+      reader.scrollIntoView({block:'start', behavior:'instant'});
+    } else if (previousPost >= 0) {
+      document.title = LNG.t('doc.title');
+      links[previousPost].focus({preventScroll:true});
+      track.scrollLeft = links[previousPost].offsetLeft - links[0].offsetLeft;
+      if (location.hash === '#Blog') previews.scrollIntoView({block:'start', behavior:'instant'});
+    }
+  }
+
+  window.addEventListener('hashchange', route);
+  window.addEventListener('langchange', () => {
+    translate();
+    if (current >= 0) renderArticle();
+  });
+  document.addEventListener('keydown', e => {
+    if (current >= 0 && e.key === 'Escape' && !document.body.classList.contains('no-scroll')) location.hash = 'Blog';
+  });
+  route();
   translate();
   update();
 }
 
-const notebook = document.querySelector('.blog-container');
-if (notebook) {
-  const list = notebook.innerHTML;
-  function showRoute() {
-    const post = blogPosts.find(p => p.slug === location.hash.slice(1));
-    notebook.innerHTML = post ? postMarkup(localPost(post)) : list;
-    if (!post) {
-      renderBlogList();
-      LNG.apply();
-    }
-  }
-  window.addEventListener('hashchange', () => {
-    showRoute();
-    window.scrollTo({top:0, behavior:'instant'});
-  });
-  window.addEventListener('langchange', showRoute);
-  showRoute();
-} else {
-  initNotebook();
-  function redirectOldWorkLink() {
-    if (location.hash === '#Projects') location.replace('work.html#Projects');
-    if (location.hash === '#FeaturedProjects') location.replace('work.html');
-  }
-  window.addEventListener('hashchange', redirectOldWorkLink);
-  redirectOldWorkLink();
-}
+initBlog();
