@@ -168,6 +168,7 @@ if (notebook) {
 } else {
   initNotebook();
   function redirectOldWorkLink() {
+    if (location.hash === '#Projects') location.replace('work.html#Projects');
     if (location.hash === '#FeaturedProjects') location.replace('work.html');
   }
   window.addEventListener('hashchange', redirectOldWorkLink);
