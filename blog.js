@@ -63,15 +63,6 @@ function localPost(post) {
   return LNG.lang === 'az' && az ? Object.assign({}, post, az) : post;
 }
 
-let viewingSlug = null;
-
-// Initialize Blog
-document.addEventListener('DOMContentLoaded', () => {
-  if (window.location.pathname.includes("blog.html")) {
-    renderBlogList();
-  }
-});
-
 function renderBlogList() {
   const blogList = document.getElementById("blog-list");
   if (!blogList) return;
@@ -84,7 +75,7 @@ function renderBlogList() {
             <span class="date">${post.date}</span>
             <h2>${post.title}</h2>
             <p>${post.summary}</p>
-            <a href="#${post.slug}" class="read-more" onclick="showPost('${post.slug}', event)">
+            <a href="#${post.slug}" class="read-more">
                 ${LNG.t('blog.read')} <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"></path></svg>
             </a>
         `;
@@ -95,7 +86,7 @@ function renderBlogList() {
 function postMarkup(post) {
   return `
       <section class="blog-post">
-          <a href="blog.html" class="back-link" onclick="location.reload(); return false;">
+          <a href="blog.html" class="back-link">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"></path></svg>
               ${LNG.t('blog.back')}
           </a>
@@ -108,33 +99,77 @@ function postMarkup(post) {
     `;
 }
 
-window.addEventListener('langchange', () => {
-  const container = document.querySelector(".blog-container");
-  if (!container) return;
-  if (viewingSlug) {
-    const post = blogPosts.find(p => p.slug === viewingSlug);
-    if (post) container.innerHTML = postMarkup(localPost(post));
-  } else {
-    renderBlogList();
+
+function initNotebook() {
+  const track = document.getElementById('notes-track');
+  if (!track) return;
+  const previous = document.getElementById('notes-prev');
+  const next = document.getElementById('notes-next');
+  const links = blogPosts.map((raw, index) => {
+    const link = document.createElement('a');
+    link.className = 'note-card';
+    link.href = 'blog.html#' + raw.slug;
+    const cover = raw.slug === 'studying-at-rtu' ? 'campus' : 'code';
+    link.innerHTML = '<div class="note-cover" aria-hidden="true"><img src="/Images/note-' + cover + '.svg" alt=""></div>' +
+      '<div class="note-copy"><span class="note-date"></span><h3></h3><p></p><span class="note-read"></span></div>';
+    track.appendChild(link);
+    return link;
+  });
+  function translate() {
+    links.forEach((link, i) => {
+      const post = localPost(blogPosts[i]);
+      link.querySelector('.note-date').textContent = post.date;
+      link.querySelector('h3').textContent = post.title;
+      link.querySelector('p').textContent = post.summary;
+      link.querySelector('.note-read').textContent = LNG.t('blog.read') + '  ↗';
+    });
   }
-});
+  function update() {
+    previous.disabled = track.scrollLeft < 2;
+    next.disabled = track.scrollLeft >= track.scrollWidth - track.clientWidth - 2;
+  }
+  function move(direction) {
+    const step = links[0].offsetWidth + parseFloat(getComputedStyle(track).columnGap);
+    track.scrollBy({left: direction * step, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+  }
+  previous.onclick = () => move(-1);
+  next.onclick = () => move(1);
+  track.addEventListener('keydown', e => {
+    if (!['ArrowLeft','ArrowRight'].includes(e.key)) return;
+    e.preventDefault();
+    const direction = e.key === 'ArrowRight' ? 1 : -1;
+    if (e.target === track) move(direction);
+    else links[links.indexOf(e.target) + direction]?.focus();
+  });
+  track.addEventListener('scroll', update, {passive:true});
+  new ResizeObserver(update).observe(track);
+  window.addEventListener('langchange', translate);
+  translate();
+  update();
+}
 
-function showPost(slug, event) {
-  if (event) event.preventDefault();
-  const found = blogPosts.find(p => p.slug === slug);
-  const post = found && localPost(found);
-  const container = document.querySelector(".blog-container");
-
-  if (!post || !container) return;
-  viewingSlug = slug;
-
-  // Fade out current content
-  container.style.opacity = '0';
-
-  setTimeout(() => {
-    container.innerHTML = postMarkup(post);
-
-    window.scrollTo(0, 0);
-    container.style.opacity = '1';
-  }, 300);
+const notebook = document.querySelector('.blog-container');
+if (notebook) {
+  const list = notebook.innerHTML;
+  function showRoute() {
+    const post = blogPosts.find(p => p.slug === location.hash.slice(1));
+    notebook.innerHTML = post ? postMarkup(localPost(post)) : list;
+    if (!post) {
+      renderBlogList();
+      LNG.apply();
+    }
+  }
+  window.addEventListener('hashchange', () => {
+    showRoute();
+    window.scrollTo({top:0, behavior:'instant'});
+  });
+  window.addEventListener('langchange', showRoute);
+  showRoute();
+} else {
+  initNotebook();
+  function redirectOldWorkLink() {
+    if (location.hash === '#FeaturedProjects') location.replace('work.html');
+  }
+  window.addEventListener('hashchange', redirectOldWorkLink);
+  redirectOldWorkLink();
 }

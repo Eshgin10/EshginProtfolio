@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" type="image/jpeg" href="/Images/eshgin-logo.jpg">
     <title data-i18n="doc.title">Eshgin - Portfolio</title>
-    <link rel="stylesheet" href="/style.css?v=20261212-13">
+    <link rel="stylesheet" href="/style.css?v=pages1">
 </head>
 
 <body>
@@ -16,10 +16,10 @@
             Eshgin
         </a>
         <div class="nav-links">
-            <a href="#FeaturedProjects" class="nav-link" data-i18n="nav.featured">Featured</a>
+            <a href="#Blog" class="nav-link" data-i18n="nav.blog">Blog</a>
             <a href="#Projects" class="nav-link" data-i18n="nav.gallery">Gallery</a>
             <a href="#Contact" class="nav-link" data-i18n="nav.contact">Contact</a>
-            <a href="blog.html" class="btn btn-primary" style="margin-left: 16px;" data-i18n="nav.blog">Blog</a>
+            <a href="work.html" class="btn btn-primary" style="margin-left: 16px;" data-i18n="nav.work">Work</a>
         </div>
         <div class="burger-menu">
             <div class="burger-line"></div>
@@ -38,7 +38,7 @@
                 I'm Eshgin Shikhmammadov, a software engineer.
             </p>
             <div class="hero-actions">
-                <a href="#FeaturedProjects" class="btn btn-primary btn-large" data-i18n="hero.cta">See my work</a>
+                <a href="work.html" class="btn btn-primary btn-large" data-i18n="hero.cta">See my work</a>
             </div>
 
             <div class="hero-mockup-placeholder border-glow"
@@ -71,22 +71,18 @@
             </div>
         </section>
 
-        <!-- Featured Projects Section -->
-        <section class="use-cases-section" id="FeaturedProjects">
-            <div class="container">
-                <div class="featured-head">
-                    <div>
-                        <span class="section-label" data-i18n="feat.label">// Featured Work</span>
-                        <h2 class="section-heading use-cases-heading" data-i18n-html="feat.heading">
-                            <strong>Software that works well</strong> <span class="light">and feels good to use.</span>
-                        </h2>
-                    </div>
+        <section id="Blog" class="notebook container" aria-labelledby="notes-title">
+            <div class="notes-head">
+                <div>
+                    <span class="section-label" data-i18n="nav.blog">Blog</span>
+                    <h2 class="projects-heading" id="notes-title" data-i18n="blog.heading">Notes on what I build and learn.</h2>
+                </div>
+                <div class="notes-controls">
+                    <button class="nav-arrow" type="button" id="notes-prev" aria-controls="notes-track" aria-label="Previous" data-i18n-aria="gal.prev"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+                    <button class="nav-arrow" type="button" id="notes-next" aria-controls="notes-track" aria-label="Next" data-i18n-aria="gal.next"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
                 </div>
             </div>
-
-            <div class="work-stage" id="work-stage">
-                <div class="work-stage-list" id="work-grid"></div>
-            </div>
+            <div id="notes-track" aria-labelledby="notes-title" role="region" tabindex="0"></div>
         </section>
 
         <!-- Projects Section -->
@@ -246,10 +242,10 @@
                 <div class="nav-col">
                     <p class="nav-col-label" data-i18n="footer.nav">Navigation</p>
                     <ul class="footer-nav-list">
-                        <li><a href="#FeaturedProjects" data-i18n="footer.featured">Featured Work</a></li>
+                        <li><a href="work.html" data-i18n="footer.featured">Featured Work</a></li>
                         <li><a href="#Projects" data-i18n="footer.gallery">Gallery</a></li>
                         <li><a href="#Contact" data-i18n="footer.contact">Contact</a></li>
-                        <li><a href="blog.html" data-i18n="footer.blog">Blog</a></li>
+                        <li><a href="#Blog" data-i18n="footer.blog">Blog</a></li>
                     </ul>
                 </div>
             </div>
@@ -260,72 +256,12 @@
         </div>
     </footer>
 
-    <div class="project-sheet" id="project-sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title"
-        aria-hidden="true">
-        <div class="sheet-scroll" id="sheet-scroll">
-            <div class="sheet-inner">
-                <div class="sheet-bar">
-                    <span class="sheet-year" id="sheet-year"></span>
-                    <button type="button" class="sheet-close" id="sheet-close"><span
-                            data-i18n="sheet.close">Close</span> <span aria-hidden="true">&times;</span></button>
-                </div>
-                <h2 class="sheet-title" id="sheet-title"></h2>
-                <div class="sheet-tags" id="sheet-tags"></div>
-                <div class="sheet-badges-row">
-                    <div class="sheet-awards" id="sheet-awards" hidden></div>
-                    <figure class="sheet-qr" id="sheet-qr" hidden>
-                        <img id="sheet-qr-img" alt="QR code to open the app on your phone" data-i18n-alt="sheet.qrAlt"
-                            width="120" height="120">
-                        <figcaption data-i18n="sheet.qr">Scan to open the live app on your phone</figcaption>
-                    </figure>
-                </div>
-                <p class="sheet-summary" id="sheet-summary"></p>
-                <div class="sheet-launch">
-                    <div class="sheet-actions" id="sheet-actions"></div>
-                </div>
-                <a class="sheet-media" id="sheet-media" target="_blank" rel="noopener"><img id="sheet-img" alt=""></a>
-                <div class="sheet-screens-wrap" id="sheet-screens-wrap" hidden>
-                    <div class="sheet-screens" id="sheet-screens"></div>
-                    <div class="sheet-screens-nav" id="sheet-screens-nav">
-                        <button type="button" class="nav-arrow screens-arrow" id="screens-prev" aria-label="Previous" data-i18n-aria="gal.prev">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M19 12H5M12 19l-7-7 7-7"></path>
-                            </svg>
-                        </button>
-                        <span class="gallery-counter" id="screens-counter" aria-live="polite">01 / 01</span>
-                        <button type="button" class="nav-arrow screens-arrow" id="screens-next" aria-label="Next" data-i18n-aria="gal.next">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M5 12h14M12 5l7 7-7 7"></path>
-                            </svg>
-                        </button>
-                    </div>
-                </div>
-                <div class="sheet-cols">
-                    <div>
-                        <h3 data-i18n="sheet.did">What I did</h3>
-                        <ul id="sheet-did"></ul>
-                    </div>
-                    <div>
-                        <h3 data-i18n="sheet.details">Details</h3>
-                        <ul id="sheet-details"></ul>
-                    </div>
-                </div>
-                <div class="sheet-story" id="sheet-story" hidden></div>
-                <div class="sheet-pager">
-                    <button type="button" id="sheet-prev"><span data-i18n="sheet.prev">Previous</span><strong
-                            id="sheet-prev-title"></strong></button>
-                    <button type="button" id="sheet-next"><span data-i18n="sheet.next">Next</span><strong
-                            id="sheet-next-title"></strong></button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <script src="/i18n.js?v=20261212-6"></script>
+    <script src="/i18n.js?v=pages1"></script>
     <script src="/projects-data.js?v=axora-7"></script>
     <script src="/i18n-projects.js?v=axora-7"></script>
-    <script src="/featured-stage.js?v=20261212"></script>
-    <script src="/app.js?v=20261212-8"></script>
+    <script src="/app.js?v=pages1"></script>
+    <script src="/blog-az.js?v=20261124"></script>
+    <script src="/blog.js?v=pages1"></script>
     <script src="/globe-lib.js?v=20261112"></script>
     <script src="/globe.js?v=20261112"></script>
     <script>

@@ -36,13 +36,13 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 
 // Select all sections that have an ID defined
-const sections = document.querySelectorAll("main, div[id]");
+const sections = document.querySelectorAll("main > section[id]");
 const navLinks = document.querySelectorAll(".nav-links .nav-link");
 
 // IntersectionObserver options
 const observerOptions = {
   root: null, // Use viewport as root
-  rootMargin: "-50% 0px", // Trigger when section is half visible
+  rootMargin: "-20% 0px -30% 0px", // Trigger when section is half visible
   threshold: 0
 };
 

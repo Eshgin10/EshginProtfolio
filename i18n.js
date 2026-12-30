@@ -3,6 +3,8 @@
 (function () {
   var T = {
     en: {
+      'doc.work': 'Eshgin - Work',
+      'nav.work': 'Work',
       'doc.title': 'Eshgin - Portfolio',
       'doc.blog': 'Eshgin - Blog',
       'nav.featured': 'Featured',
@@ -63,6 +65,8 @@
       'blog.back': 'back to notebook'
     },
     az: {
+      'doc.work': 'Eşqin — İşlərim',
+      'nav.work': 'İşlərim',
       'doc.title': 'Eşqin — Portfolio',
       'doc.blog': 'Eşqin — Bloq',
       'nav.featured': 'Seçilmiş işlər',
