@@ -75,13 +75,14 @@ function initBlog() {
     link.href = '#' + raw.slug;
     const cover = raw.slug === 'studying-at-rtu' ? 'rtu.webp' : 'wave.webp';
     link.innerHTML = '<div class="note-cover" aria-hidden="true"><img src="/Images/note-' + cover + '" alt=""></div>' +
-      '<div class="note-copy"><span class="note-date"></span><h3></h3><p></p><span class="note-read"></span></div>';
+      '<div class="note-copy"><span class="note-meta"><span class="note-date"></span><span class="note-stats"></span></span><h3></h3><p></p><span class="note-read"></span></div>';
     track.appendChild(link);
     return link;
   });
   function translate() {
     links.forEach((link, i) => {
       const post = localPost(blogPosts[i]);
+      showStats(link, i);
       link.querySelector('.note-date').textContent = post.date;
       link.querySelector('h3').textContent = post.title;
       link.querySelector('p').textContent = post.summary;
@@ -111,9 +112,66 @@ function initBlog() {
   const previews = document.getElementById('post-previews');
   const heading = document.getElementById('post-heading');
   let current = -1;
+  const endpoint = 'https://eshgin-blog-reads.eshginpersonal.workers.dev/reads';
+  const totals = new Map();
+  const seen = new Set();
+  let timer;
+
+  function showStats(container, index) {
+    const stats = totals.get(blogPosts[index].slug);
+    const el = container.querySelector('.note-stats');
+    if (!stats) {
+      el.textContent = '';
+      return;
+    }
+    const {reads, readers} = stats;
+    const az = LNG.lang === 'az';
+    const fmt = new Intl.NumberFormat(az ? 'az' : 'en');
+    el.textContent = fmt.format(reads) + (az ? ' oxunuş' : reads === 1 ? ' read' : ' reads')
+      + ' · ' + fmt.format(readers) + (az ? ' oxucu' : readers === 1 ? ' reader' : ' readers');
+    el.title = az ? 'Oxucu sayı unikal brauzerlərə əsaslanır.' : 'Readers are estimated by unique browser.';
+  }
+
+  async function syncCounts(slug) {
+    const options = {credentials: 'omit', referrerPolicy: 'no-referrer'};
+    const key = 'blog:read:' + slug;
+    if (slug) {
+      let first = !seen.has(slug);
+      try { first = first && !localStorage.getItem(key); } catch {}
+      Object.assign(options, {method: 'POST', keepalive: true, body: JSON.stringify({slug, first})});
+    }
+    try {
+      const response = await fetch(endpoint, options);
+      if (!response.ok) return;
+      if (slug) {
+        seen.add(slug);
+        try { localStorage.setItem(key, '1'); } catch {}
+      }
+      for (const row of await response.json()) {
+        if (!totals.has(row.slug) || row.reads >= totals.get(row.slug).reads) totals.set(row.slug, row);
+      }
+    } catch { return; } // Leave the article usable offline.
+    links.forEach(showStats);
+    if (current >= 0) showStats(reader, current);
+  }
+
+  let counted = false;
+  function scheduleRead() {
+    clearTimeout(timer);
+    if (current < 0 || counted || document.hidden || !reader.open) return;
+    timer = setTimeout(() => {
+      if (!reader.open || document.hidden) return;
+      counted = true;
+      syncCounts(blogPosts[current].slug);
+    }, 5000);
+  }
+  document.addEventListener('visibilitychange', scheduleRead);
+  syncCounts();
+
 
   function renderArticle() {
     const post = localPost(blogPosts[current]);
+    showStats(reader, current);
     heading.textContent = post.title;
     reader.querySelector('.note-date').textContent = post.date;
     reader.querySelector('.post-body').innerHTML = post.content;
@@ -131,9 +189,12 @@ function initBlog() {
     if (current >= 0) {
       renderArticle();
       if (!reader.open) reader.showModal();
+      if (previousPost !== current) counted = false;
+      scheduleRead();
       scroller.scrollTop = 0;
       scroller.focus({ preventScroll: true });
     } else if (previousPost >= 0) {
+      clearTimeout(timer);
       reader.close();
       document.title = LNG.t('doc.title');
       links[previousPost].focus({ preventScroll: true });

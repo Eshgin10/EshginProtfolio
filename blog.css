@@ -61,3 +61,8 @@ html:has(#post-reader[open]) { overflow: hidden; }
 #Blog .notes-head { flex-wrap: nowrap; align-items: center; }
 
 .note-cover img[src$="note-rtu.webp"] { object-position: 64% 76%; }
+
+.note-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 5px 16px; }
+.note-stats { font: 12px var(--font-mono); color: var(--text-secondary); }
+.note-stats:empty { display: none; }
+#post-close { flex-shrink: 0; }
