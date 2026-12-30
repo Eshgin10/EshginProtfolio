@@ -8,7 +8,7 @@ window.PROJECTS = [
     subtitle: 'Neural Networks Research Lab',
     year: '2026',
     tags: ['Web Design', 'Front-end'],
-    image: '/Images/axora.webp?v=white',
+    image: '/Images/axora.webp?v=blue',
     summary: 'A fictional research lab presenting a neural network study and downloadable training data.',
     did: ['Visual identity', 'Landing page design', 'Responsive front-end', 'Data visualization'],
     details: ['Type: Scientific research lab', 'Format: Landing page', 'Hosting: GitHub Pages', 'Status: Live'],
@@ -45,20 +45,6 @@ window.PROJECTS = [
   },
   {
     group: 'gallery',
-    slug: 'military-ai',
-    title: 'Military AI Ops',
-    subtitle: 'AI Enterprise Solutions',
-    year: '2026',
-    tags: ['Web Design', 'Front-end'],
-    image: '/Images/military-ai.png',
-    summary: 'A landing page for an AI operations platform.',
-    did: ['Landing page design', 'Responsive front-end', 'Interaction design', 'Content structure'],
-    details: ['Type: AI platform', 'Format: Landing page', 'Hosting: Emergent', 'Status: Live'],
-    live: 'https://military-ai-ops.preview.emergentagent.com/',
-    source: ''
-  },
-  {
-    group: 'gallery',
     slug: 'codeflow',
     title: 'CodeFlow',
     subtitle: 'AI Coding Assistant',
@@ -84,20 +70,6 @@ window.PROJECTS = [
     details: ['Type: Art display', 'Format: Showcase site', 'Hosting: Lovable', 'Status: Live'],
     live: 'https://aura-nft-art-display.lovable.app/',
     source: ''
-  },
-  {
-    group: 'gallery',
-    slug: 'f1-crew',
-    title: 'F1 Crew',
-    subtitle: 'Motorsport Community Waitlist',
-    year: '2026',
-    tags: ['Waitlist', 'Front-end'],
-    image: '/Images/f1-waitlist.png',
-    summary: 'A waitlist page for a motorsport community.',
-    did: ['Landing page design', 'Waitlist flow', 'Responsive front-end', 'Interaction design'],
-    details: ['Type: Community', 'Format: Waitlist page', 'Hosting: GitHub Pages', 'Status: Live'],
-    live: 'https://eshgin10.github.io/F1-Waitlist/',
-    source: 'https://github.com/Eshgin10/F1-Waitlist'
   },
   {
     group: 'gallery',
