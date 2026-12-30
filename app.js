@@ -134,6 +134,40 @@ function initGallery() {
   const grid = document.getElementById('gallery-grid');
   if (!grid) return;
   const projects = (window.PROJECTS || []).filter(p => p.group === 'gallery');
+  // Screen corners clockwise from top left, in the mockup's native pixels.
+  const devices = {
+    metal:    [736, 551, [152,175, 552,48, 544,337, 125,441]],
+    neon:     [736, 552, [155,63, 580,143, 602,409, 158,372]],
+    stone:    [735, 489, [239,146, 496,146, 496,314, 239,314]],
+    silver:   [736, 552, [152,78, 512,151, 512,396, 150,414]],
+    concrete: [736, 775, [126,178, 479,106, 536,345, 195,446]],
+  };
+  const scenes = {
+    axora: 'metal', bitplay: 'neon', folio: 'stone', codeflow: 'silver',
+    'aura-nft': 'concrete', horizon: 'stone', cortex: 'neon',
+    'aether-robotics': 'metal', scribex: 'concrete', 'triarii-growth': 'silver'
+  };
+
+  // Project a 16:10 page onto a quadrilateral, keeping the screenshot as a live DOM layer.
+  function screenTransform([x0,y0, x1,y1, x2,y2, x3,y3]) {
+    const dx = x0-x1+x2-x3, dy = y0-y1+y2-y3;
+    const det = (x1-x2)*(y3-y2) - (x3-x2)*(y1-y2);
+    const g = (dx*(y3-y2) - dy*(x3-x2)) / det;
+    const h = (dy*(x1-x2) - dx*(y1-y2)) / det;
+    return 'matrix3d(' + [
+      (x1*(1+g)-x0)/800, (y1*(1+g)-y0)/800, 0, g/800,
+      (x3*(1+h)-x0)/500, (y3*(1+h)-y0)/500, 0, h/500,
+      0,0,1,0, x0,y0,0,1
+    ].join(',') + ')';
+  }
+
+  const fitScenes = new ResizeObserver(entries => {
+    for (const {target, contentRect} of entries) {
+      const [w,h] = devices[target.dataset.scene];
+      const scale = Math.max(contentRect.width/w, contentRect.height/h);
+      target.firstElementChild.style.transform = 'scale(' + scale + ')';
+    }
+  });
   const tiles = projects.map((project, index) => {
     const link = document.createElement('a');
     link.className = 'gallery-tile';
@@ -145,6 +179,23 @@ function initGallery() {
       '<svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 19 19 5M5 5h14v14"/></svg></div>';
     const img = link.querySelector('img');
     if (index >= 3) img.loading = 'lazy';
+    const device = scenes[project.slug];
+    if (device) {
+      const preview = img.parentElement;
+      const scene = document.createElement('div');
+      const [width, height, corners] = devices[device];
+      preview.dataset.scene = device;
+      scene.className = 'device-scene';
+      scene.style.width = width + 'px';
+      scene.style.height = height + 'px';
+      img.addEventListener('load', () => {
+        scene.style.backgroundImage = 'url(/Images/devices/' + device + '.jpg)';
+      }, {once: true});
+      img.style.transform = screenTransform(corners);
+      scene.append(img);
+      preview.append(scene);
+      fitScenes.observe(preview);
+    }
     img.src = project.image;
     grid.append(link);
     return link;

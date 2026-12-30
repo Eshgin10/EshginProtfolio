@@ -837,14 +837,38 @@ pre {
   border: 1px solid var(--border-visible);
 }
 .gallery-tile:focus-visible { outline: 2px solid white; outline-offset: 3px; }
-.tile-preview { position: relative; overflow: hidden; aspect-ratio: 1.85; flex-grow: 1; }
-.tile-preview img {
-  object-position: center top;
+.tile-preview { position: relative; overflow: hidden; aspect-ratio: 1.6; flex-grow: 1; }
+.device-scene {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  background-size: 100% 100%;
+}
+.device-scene img {
+  display: block;
+  width: 800px;
+  max-width: none;
+  height: 500px;
+  transform-origin: 0 0;
+  object-fit: fill;
+}
+[data-scene="concrete"] .device-scene { top: 66%; }
+[data-scene="metal"] .device-scene { top: 56%; }
+[data-scene="metal"] { background: black; }
+.tile-preview > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+[data-scene="stone"] img { border-radius: 12px 12px 0 0; }
+[data-scene="silver"] img { border-radius: 17px 17px 0 0; }
+/* Keep the foreground keyboard in front of the angled screen. */
+[data-scene="silver"] .device-scene {
+  clip-path: inset(0);
+}
+[data-scene="silver"] .device-scene::after {
+  content: "";
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+  background: inherit;
+  clip-path: polygon(0 439px, 390px 369px, 409px 369px, 100% 426px, 100% 100%, 0 100%);
 }
 .tile-caption {
   display: grid;
@@ -876,8 +900,9 @@ pre {
   .gallery-tile:not(:nth-child(5n+1)) .tile-preview { aspect-ratio: 1.45; flex-grow: 0; }
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .tile-preview img, .tile-caption svg { transition: transform .45s cubic-bezier(.22,1,.36,1); }
-  .gallery-tile:hover img { transform: scale(1.035); }
+  .device-scene { transition: scale .45s ease; }
+  .tile-caption svg { transition: transform .45s cubic-bezier(.22,1,.36,1); }
+  .gallery-tile:hover .device-scene { scale: 1.035; }
   .gallery-tile:hover svg { transform: translate(2px,-2px); color: white; }
 }
 
