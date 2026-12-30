@@ -6,7 +6,7 @@
 <meta name="description" content="An interactive fictional research lab exploring how neural networks learn from noisy signals. Run a small network in your browser.">
 <meta name="theme-color" content="#041825"><link rel="icon" href="mark.svg">
 <link rel="preload" href="type.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=neurons"><script defer src="lab.js?v=neurons"></script>
+<link rel="stylesheet" href="style.css?v=stages"><script defer src="lab.js?v=stages"></script>
 <script defer src="experiment.js"></script></head>
 <body>
 <svg style="position:absolute;width:0;height:0" aria-hidden="true"><symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8" stroke="currentColor" fill="none" stroke-width="1.6"/></symbol></svg>
@@ -36,13 +36,29 @@
 <article><canvas></canvas><h3>Internal representations</h3><p>We trace the activity of hidden units to see which ones respond to a peak, a pause or a change in timing.</p></article>
 <article><canvas></canvas><h3>Generalization</h3><p>We shift the rhythm and change the noise, then test whether the same model can read a new recording.</p></article>
 </div></section>
-<section id="method" class="dark">
-<div class="sticky"><div class="micro label">02 / How we work</div>
-<div class="process"><div class="steps"><h2>From signal <br>to finding</h2>
-<button>01 <span>Raw signal</span></button><button>02 <span>Model</span></button><button>03 <span>Finding</span></button></div>
-<figure><canvas id="sequence" aria-label="Synthetic signal, model layers and reconstructed curve"></canvas>
-<figcaption><span class="micro" id="fig"></span><p id="caption"></p></figcaption></figure></div>
-<div class="track"><div></div></div></div>
+<section id="method" class="pad">
+<div class="micro label">02 / How we work</div>
+<h2>From signal to finding</h2>
+<div class="stages">
+<div class="stage">
+<h3><button aria-expanded="false" aria-controls="step0">Sample the<br>raw signal<span><svg class="up" aria-hidden="true"><use href="#arrow"/></svg></span></button></h3>
+<div class="specimen" aria-hidden="true"></div>
+<span class="number" aria-hidden="true">01</span>
+<p id="step0" hidden>We start with a clean sine wave and add random noise to 48 readings. Keeping the original wave gives us a way to test what the network learns.</p>
+</div>
+<div class="stage">
+<h3><button aria-expanded="false" aria-controls="step1">Train a neural<br>network<span><svg class="up" aria-hidden="true"><use href="#arrow"/></svg></span></button></h3>
+<div class="specimen" aria-hidden="true"></div>
+<span class="number" aria-hidden="true">02</span>
+<p id="step1" hidden>The network takes time as its input. Six hidden units combine their responses to predict the signal. Each training pass updates the weights using the noisy readings.</p>
+</div>
+<div class="stage">
+<h3><button aria-expanded="false" aria-controls="step2">Test the<br>finding<span><svg class="up" aria-hidden="true"><use href="#arrow"/></svg></span></button></h3>
+<div class="specimen" aria-hidden="true"></div>
+<span class="number" aria-hidden="true">03</span>
+<p id="step2" hidden>We compare the prediction with the clean wave at 201 points. A single hidden unit can only rise or fall. Several together can recover both the peak and the trough.</p>
+</div>
+</div>
 </section>
 <section class="pad" id="experiment">
 <div class="micro label">03 / Live experiment</div>

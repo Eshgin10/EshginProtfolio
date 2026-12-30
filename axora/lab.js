@@ -12,7 +12,7 @@ const visible=new Set()
 const observer=new IntersectionObserver(entries=>entries.forEach(({target:t,isIntersecting:on})=>{
   if(on){visible.add(t);t.classList.add('seen')}else visible.delete(t)
 }))
-all('article,.pad h2,.bench,#people img,canvas').forEach(el=>{
+all('article,.stage,.pad h2,.bench,#people img,canvas').forEach(el=>{
   if(el.tagName!=='CANVAS')el.classList.add('reveal')
   observer.observe(el)
 })
@@ -257,57 +257,23 @@ function art(el,i,t){
    if(j%8===0)dot(c,...pts[Math.floor((t*15+j*2)%110)],3,'#0a7976')
  }
 }
-const steps=all('.steps button'),method=$('#method'),seq=$('#sequence')
-const captions=[
- 'We add random noise to a known sine wave. Each dot stands for one sensor reading in this synthetic experiment.',
- 'Time goes in on the left. Six hidden units combine their responses to predict the signal on the right.',
- 'A single unit can only rise or fall. Combining several lets the model recover both the peak and the trough.'
-]
-let stage=-1,phase=0
-function scrollStep(){
- const d=method.offsetHeight-$('.sticky').offsetHeight
- phase=Math.min(1,Math.max(0,-method.getBoundingClientRect().top/d))
- const index=Math.min(2,Math.floor(phase*3))
- $('.track div').style.transform='scaleX('+(.03+.97*phase)+')'
- if(stage===index)return
- stage=index
- steps.forEach((b,i)=>{b.classList.toggle('active',i===stage);b.setAttribute('aria-pressed',i===stage)})
- $('#fig').textContent='Fig. 0'+(index+1)+' / '+steps[index].querySelector('span').textContent
- $('#caption').textContent=captions[index]
- if(!reduced)$('figcaption').animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:420})
-}
-steps.forEach((b,i)=>b.onclick=()=>scrollTo(0,method.offsetTop+(method.offsetHeight-$('.sticky').offsetHeight)*[0,.5,1][i]))
-addEventListener('scroll',scrollStep,{passive:true});addEventListener('resize',scrollStep);scrollStep()
-function sequence(t){
- const {w,h,c}=canvas(seq)
- const smooth=x=>x<=0?0:x>=1?1:x*x*(3-2*x)
- const m=smooth((phase-.235)*5)*(1-smooth((phase-.56)*5)),end=smooth((phase-.56)*5)
- const point=x=>[w*(.04+.92*x),h*(.5-.29*sin(x*TAU))]
- const nodes=series(6,v=>[w*.5,h*(.09+.82*v)])
- for(let v=0;v<=10;v++)line(c,[[0,v*h/10],[w,v*h/10]],'#ffffff12')
- c.globalAlpha=m
- nodes.forEach(([x,y],j)=>{
-   const a=[w*.12,h*.5],b=[w*.88,h*.5]
-   line(c,[a,[x,y],b],'#91f7f092',1.3)
-   let u=(t*.55+j/6)%1
-   dot(c,a[0]+u*w*.76,h/2+(y-h/2)*(1-Math.abs(2*u-1)),4,mint)
-   dot(c,x,y,10,'#196474')
- })
- for(let x of [.12,.88])dot(c,x*w,h/2,11,mint)
- c.globalAlpha=1
- series(48,(u,i)=>{
-  let [x,y]=point(u),[X,Y]=nodes[i%6]
-  dot(c,x+(X-x)*m,(y+h*.12*sin(i*84.2+t*.4))*(1-m)+Y*m,3+m*2,'rgba(184,240,245,'+(1-end*.55)+')')
- })
- if(end){c.globalAlpha=end;line(c,series(160,point),mint,3);dot(c,...point(t*.18%1),6,'white')}
-}
+all('.stage').forEach(card=>{
+ const button=card.querySelector('button'),copy=card.querySelector('p')
+ function expand(open){
+  button.setAttribute('aria-expanded',open)
+  card.classList.toggle('expanded',open)
+  copy.hidden=!open
+ }
+ button.onclick=()=>expand(copy.hidden)
+ button.onkeydown=e=>{if(e.key==='Escape')expand(false)}
+})
 function frame(now){
  const dt=Math.min(.05,(now-last)/1000);last=now
  if(!stopped)t+=dt
  if(now-lastPaint>32&&visible.has(brain)&&(!stopped||!brain.dataset.drawn)){network();brain.dataset.drawn=1}
  if(now-lastPaint>32){
    topics.forEach((el,i)=>{if(visible.has(el))art(el,i,t)})
-   if(visible.has(seq))sequence(t)
+   
    lastPaint=now
  }
  requestAnimationFrame(frame)
