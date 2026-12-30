@@ -6,10 +6,10 @@
 <meta name="description" content="An interactive fictional research lab exploring how neural networks learn from noisy signals. Run a small network in your browser.">
 <meta name="theme-color" content="#041825"><link rel="icon" href="mark.svg">
 <link rel="preload" href="type.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=papers"><script defer src="lab.js?v=cortex"></script>
-<script defer src="experiment.js?v=cortex"></script></head>
+<link rel="stylesheet" href="style.css?v=white"><script defer src="lab.js?v=cortex"></script>
+<script defer src="experiment.js?v=white"></script></head>
 <body>
-<svg style="position:absolute;width:0;height:0" aria-hidden="true"><symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8" stroke="currentColor" fill="none" stroke-width="1.6"/></symbol></svg>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true"><filter id="clear-black" color-interpolation-filters="sRGB"><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  2 2 2 0 -0.22"/></filter><symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8" stroke="currentColor" fill="none" stroke-width="1.6"/></symbol></svg>
 <main>
 <section id="top" class="dark">
 <video id="film" src="research.mp4" poster="research.webp" autoplay loop muted playsinline aria-hidden="true"></video>
@@ -18,7 +18,7 @@
 <a class="contact pill" href="#contact">Contact <svg class="up"><use href="#arrow"/></svg></a>
 <button id="menu" aria-expanded="false" aria-controls="links">Menu</button></header>
 <div class="intro">
-<div class="micro beacon">Neural systems research</div>
+
 <h1>Axora Lab</h1>
 <p>We study how neural networks find patterns in noisy signals.</p>
 <a class="pill primary" href="#research">Explore research <svg class="down"><use href="#arrow"/></svg></a>
@@ -82,14 +82,10 @@
 <div class="note"><div>Signal error <output id="error"></output></div><p>Lower values mean the prediction follows the clean wave more closely.</p></div>
 </div>
 <div class="micro guide">Illustrative brain · Synthetic data</div>
-<div class="bench"><div class="plot">
-<div class="key"><span>Samples</span><span>Network</span><span>True signal</span></div>
-<canvas id="chart" role="img" aria-label="Network prediction compared with training samples and the true sine wave"></canvas>
-</div>
 <div class="settings"><div class="micro beacon" id="status">Training</div>
-<div><button id="train" class="pill">Pause</button><button id="reset">Reset ↺</button></div>
-</div></div>
-<details><summary>How to read this experiment</summary><p>Each epoch updates a single hidden layer of tanh units and a linear output using all 48 samples. The dashed curve is the clean sine wave. Training sees only the dots. Signal error is the mean squared distance between the prediction and the clean wave at 201 evenly spaced points.</p><p>Try one unit, then eight. A single tanh unit can only rise or fall. Several can combine to follow both bends. Reset restores the original settings and repeats the same run.</p></details>
+<div><button id="train" class="pill">Pause</button><button id="reset" class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 5v6h6M4 11a8 8 0 1 1 2 7"/></svg>Reset</button></div>
+</div>
+<details><summary>How to read this experiment</summary><p>Each epoch updates a single hidden layer of tanh units and a linear output using all 48 samples. The network trains on noisy samples. We keep the clean sine wave separate to measure how well it learns. Signal error is the mean squared distance between the prediction and the clean wave at 201 evenly spaced points.</p><p>Try one unit, then eight. A single tanh unit can only rise or fall. Several can combine to follow both bends. Reset restores the original settings and repeats the same run.</p></details>
 </section>
 <section class="pad" id="papers"><div class="micro label">04 / Sample publications</div>
 <h2>Publications</h2>

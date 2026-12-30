@@ -1,6 +1,6 @@
 // A 1 → n → 1 regression network, trained locally using full-batch Adam.
 (()=>{
-const width=$('#width'),noise=$('#noise'),chart=$('#chart'),train=$('#train')
+const width=$('#width'),noise=$('#noise'),train=$('#train')
 let n,theta,first,second,samples,epoch,running
 const limit=1200
 const target=x=>sin(Math.PI*(x+1))
@@ -31,21 +31,12 @@ function step(){
     theta[j]-=lr*first[j]/(Math.sqrt(second[j])+1e-8)
  }
 }
-function draw(){
- const {w,h,c}=canvas(chart)
- const point=(x,y)=>[8+(w-16)*(1+x)/2,h*(.5-y*.235)]
- for(let i=0;i<13;i++)line(c,[[8+i*(w-16)/12,0],[8+i*(w-16)/12,h]],'#ffffff12')
- for(let j=-2;j<=2;j++)line(c,[point(-1,j),point(1,j)],j?'#ffffff1d':'#ffffff55')
- c.setLineDash([5,5])
- line(c,series(201,u=>point(u*2-1,target(u*2-1))),'#ffffffc0',1.4)
- c.setLineDash([])
- for(let p of samples)dot(c,...point(...p),3,'#ffbc83')
+function updateReadings(){
  let err=0
- line(c,series(201,u=>{
-    let x=u*2-1,y=predict(x)
-    err+=(y-target(x))**2/201
-    return point(x,y)
- }),mint,3)
+ for(let i=0;i<=200;i++){
+   const x=i/100-1
+   err+=(predict(x)-target(x))**2/201
+ }
  $('#epoch').value=epoch
  $('#error').value=err.toFixed(4)
 }
@@ -67,19 +58,19 @@ function start(){
     theta[n+j]=random()*1.5
     theta[2*n+j]=random()*.2/Math.sqrt(n)
  }
- epoch=0;state(true);draw()
+ epoch=0;state(true);updateReadings()
 }
 width.oninput=noise.oninput=start
 train.onclick=()=>epoch===limit?start():state(!running)
 $('#reset').onclick=()=>{width.value=6;noise.value=25;start()}
 const scan=$('.scan')
 observer.observe(scan)
-new ResizeObserver(draw).observe(chart)
+
 start()
 setInterval(()=>{
- if(!running||(!visible.has(chart)&&!visible.has(scan))||document.hidden)return
+ if(!running||!visible.has(scan)||document.hidden)return
  for(let j=0;j<3&&epoch<limit;j++)step()
- draw()
+ updateReadings()
  if(epoch===limit)state(false)
 },40)
 })()
