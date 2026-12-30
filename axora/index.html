@@ -6,7 +6,7 @@
 <meta name="description" content="An interactive fictional research lab exploring how neural networks learn from noisy signals. Run a small network in your browser.">
 <meta name="theme-color" content="#041825"><link rel="icon" href="mark.svg">
 <link rel="preload" href="type.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=white"><script defer src="lab.js?v=cortex"></script>
+<link rel="stylesheet" href="style.css?v=seven"><script defer src="lab.js?v=seven"></script>
 <script defer src="experiment.js?v=white"></script></head>
 <body>
 <svg style="position:absolute;width:0;height:0" aria-hidden="true"><filter id="clear-black" color-interpolation-filters="sRGB"><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  2 2 2 0 -0.22"/></filter><symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8" stroke="currentColor" fill="none" stroke-width="1.6"/></symbol></svg>
@@ -88,8 +88,11 @@
 <details><summary>How to read this experiment</summary><p>Each epoch updates a single hidden layer of tanh units and a linear output using all 48 samples. The network trains on noisy samples. We keep the clean sine wave separate to measure how well it learns. Signal error is the mean squared distance between the prediction and the clean wave at 201 evenly spaced points.</p><p>Try one unit, then eight. A single tanh unit can only rise or fall. Several can combine to follow both bends. Reset restores the original settings and repeats the same run.</p></details>
 </section>
 <section class="pad" id="papers"><div class="micro label">04 / Sample publications</div>
-<h2>Publications</h2>
-<div class="papers-grid">
+<div class="paper-head"><h2 id="paper-title">Publications</h2>
+<div class="paper-tools"><span class="micro" id="range" aria-live="polite"></span>
+<button aria-label="Previous publication" aria-controls="archive" id="back-paper"><svg><use href="#arrow"/></svg></button>
+<button aria-label="Next publication" aria-controls="archive" id="next-paper"><svg><use href="#arrow"/></svg></button></div></div>
+<div class="papers-grid" id="archive" tabindex="0" role="region" aria-labelledby="paper-title">
 <details>
 <summary><span class="cover">Sensor<br>Noise</span>
 <span class="question">What survives a shift in sensor noise?</span>
@@ -105,6 +108,26 @@
 <span class="question">How wide is wide enough for a single cycle?</span>
 <span class="byline"><time>2024</time><span>E. Hart, L. Ito</span><span class="toggle" aria-hidden="true"></span></span></summary>
 <p>Sample abstract · We sweep the width of small networks across repeated runs. We compare prediction error on the clean curve with error on the noisy observations used for training.</p></details>
+<details>
+<summary><span class="cover">Missing<br>Samples</span>
+<span class="question">Can a network fill gaps in a recording?</span>
+<span class="byline"><time>2024</time><span>L. Ito, E. Hart</span><span class="toggle" aria-hidden="true"></span></span></summary>
+<p>Sample abstract · We hide blocks of consecutive readings before training. By moving the gap from a steady slope to a sharp peak, we test where the model needs the most context.</p></details>
+<details>
+<summary><span class="cover">Timing<br>Drift</span>
+<span class="question">When does a small delay change a prediction?</span>
+<span class="byline"><time>2023</time><span>M. Sen, L. Ito</span><span class="toggle" aria-hidden="true"></span></span></summary>
+<p>Sample abstract · We shift the timestamps of individual samples while holding their values fixed. We compare these offsets with a uniform delay across the entire recording.</p></details>
+<details>
+<summary><span class="cover">Learning<br>Curves</span>
+<span class="question">When does training start to fit the noise?</span>
+<span class="byline"><time>2023</time><span>E. Hart, M. Sen</span><span class="toggle" aria-hidden="true"></span></span></summary>
+<p>Sample abstract · We save the model after each training pass and measure its error on a clean reference wave. The gap between training and reference errors helps identify when to stop.</p></details>
+<details>
+<summary><span class="cover">Signal<br>Transfer</span>
+<span class="question">Can a learned rhythm adapt to a new tempo?</span>
+<span class="byline"><time>2022</time><span>M. Sen, E. Hart</span><span class="toggle" aria-hidden="true"></span></span></summary>
+<p>Sample abstract · We train a network on a slow rhythm and then double the frequency. We compare the number of examples needed to adapt with the number needed to train a fresh model.</p></details>
 </div></section>
 <section id="people" class="pad"><div><div class="micro label">05 / People · Placeholders</div><h2>Lab members</h2>
 <p>Mira Sen <small>Principal investigator</small></p><p>Leo Ito <small>Research scientist</small></p><p>Ellis Hart <small>Doctoral researcher</small></p>

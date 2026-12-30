@@ -107,3 +107,33 @@ function frame(now){
 let lastPaint=-100
 
 requestAnimationFrame(frame)
+
+const archive=$('#archive'),paperBack=$('#back-paper'),paperNext=$('#next-paper')
+const papers=[...archive.children]
+function spacing(){return papers[1].offsetLeft-papers[0].offsetLeft}
+function showRange(){
+ const span=Math.max(1,Math.round((archive.clientWidth+parseFloat(getComputedStyle(archive).columnGap))/spacing()))
+ const first=Math.max(0,Math.min(papers.length-span,Math.round(archive.scrollLeft/spacing())))
+ const label=(span===1?first+1:(first+1)+'–'+(first+span))+' / '+papers.length
+ if($('#range').textContent!==label)$('#range').textContent=label
+ paperBack.disabled=archive.scrollLeft<2
+ paperNext.disabled=archive.scrollWidth-archive.clientWidth-archive.scrollLeft<2
+}
+function movePaper(delta){
+ archive.scrollTo({left:(Math.round(archive.scrollLeft/spacing())+delta)*spacing(),behavior:reduced?'instant':'smooth'})
+}
+paperBack.onclick=()=>movePaper(-1)
+paperNext.onclick=()=>movePaper(1)
+archive.addEventListener('keydown',e=>{
+ if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return
+ e.preventDefault()
+ const delta=e.key==='Home'?-papers.length:e.key==='End'?papers.length:e.key==='ArrowRight'?1:-1
+ if(e.target===archive)movePaper(delta)
+ else{
+  const index=papers.indexOf(e.target.closest('details'))
+  papers[Math.max(0,Math.min(papers.length-1,index+delta))].querySelector('summary').focus()
+ }
+})
+archive.addEventListener('scroll',showRange,{passive:true})
+new ResizeObserver(showRange).observe(archive)
+showRange()
