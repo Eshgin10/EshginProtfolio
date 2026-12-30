@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-24 -24 48 48" fill="white">
+<defs><g id="arm"><ellipse cx="0" cy="-14" rx="3.5" ry="9" transform="rotate(28 0 -14)"/><circle cx="7.5" cy="-19" r="2"/></g></defs>
+<use href="#arm" transform="rotate(0)"/>
+<use href="#arm" transform="rotate(45)"/>
+<use href="#arm" transform="rotate(90)"/>
+<use href="#arm" transform="rotate(135)"/>
+<use href="#arm" transform="rotate(180)"/>
+<use href="#arm" transform="rotate(225)"/>
+<use href="#arm" transform="rotate(270)"/>
+<use href="#arm" transform="rotate(315)"/>
+</svg>

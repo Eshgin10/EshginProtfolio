@@ -3,6 +3,20 @@
 window.PROJECTS = [
   {
     group: 'gallery',
+    slug: 'axora',
+    title: 'Axora Lab',
+    subtitle: 'Neural Networks Research Lab',
+    year: '2026',
+    tags: ['Web Design', 'Front-end'],
+    image: '/Images/axora.png',
+    summary: 'A fictional research lab with an interactive neural network experiment.',
+    did: ['Visual identity', 'Landing page design', 'Responsive front-end', 'Data visualization'],
+    details: ['Type: Scientific research lab', 'Format: Landing page', 'Hosting: GitHub Pages', 'Status: Live'],
+    live: 'https://eshgin.com/axora/',
+    source: ''
+  },
+  {
+    group: 'gallery',
     slug: 'bitplay',
     title: 'Bitplay',
     subtitle: 'Browser Game Creator',
