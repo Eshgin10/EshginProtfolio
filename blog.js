@@ -71,6 +71,7 @@ function initBlog() {
   const links = blogPosts.map((raw, index) => {
     const link = document.createElement('a');
     link.className = 'note-card';
+    link.setAttribute('aria-haspopup', 'dialog');
     link.href = '#' + raw.slug;
     const cover = raw.slug === 'studying-at-rtu' ? 'campus' : 'code';
     link.innerHTML = '<div class="note-cover" aria-hidden="true"><img src="/Images/note-' + cover + '.svg" alt=""></div>' +
@@ -119,36 +120,55 @@ function initBlog() {
     document.title = post.title + ' — Eshgin';
   }
 
+  const closeButton = document.getElementById('post-close');
+  const scroller = reader.querySelector('.post-scroll');
+
   function route() {
     if (location.hash === '#Projects') return location.replace('work.html#Projects');
     if (location.hash === '#FeaturedProjects') return location.replace('work.html');
     const previousPost = current;
     current = blogPosts.findIndex(post => '#' + post.slug === location.hash);
-    reader.hidden = current < 0;
-    previews.hidden = current >= 0;
     if (current >= 0) {
       renderArticle();
-      heading.focus({preventScroll:true});
-      reader.scrollIntoView({block:'start', behavior:'instant'});
+      if (!reader.open) reader.showModal();
+      scroller.scrollTop = 0;
+      scroller.focus({ preventScroll: true });
     } else if (previousPost >= 0) {
+      reader.close();
       document.title = LNG.t('doc.title');
-      links[previousPost].focus({preventScroll:true});
-      track.scrollLeft = links[previousPost].offsetLeft - links[0].offsetLeft;
-      if (location.hash === '#Blog') previews.scrollIntoView({block:'start', behavior:'instant'});
+      links[previousPost].focus({ preventScroll: true });
     }
   }
 
+  links.forEach(link => link.addEventListener('click', event => {
+    if (event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    history.pushState({ openedFromBlog: true }, '', link.hash);
+    route();
+  }));
+
+  function dismiss() {
+    if (history.state?.openedFromBlog) {
+      history.back();
+    } else {
+      history.replaceState(null, '', '#Blog');
+      route();
+      previews.scrollIntoView({block:'start', behavior:'instant'});
+    }
+  }
+  closeButton.addEventListener('click', dismiss);
+  reader.addEventListener('cancel', event => {
+    event.preventDefault();
+    dismiss();
+  });
   window.addEventListener('hashchange', route);
   window.addEventListener('langchange', () => {
     translate();
     if (current >= 0) renderArticle();
   });
-  document.addEventListener('keydown', e => {
-    if (current >= 0 && e.key === 'Escape' && !document.body.classList.contains('no-scroll')) location.hash = 'Blog';
-  });
-  route();
   translate();
   update();
+  route();
 }
 
 initBlog();
