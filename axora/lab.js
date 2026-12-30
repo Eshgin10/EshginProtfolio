@@ -37,7 +37,7 @@ function dot(c,x,y,r,color){
 const series=(n,fn)=>Array.from({length:n},(_,i)=>fn(i/(n-1),i))
 
 const film=$('#film'),pause=$('#pause'),clips=all('.clips button')
-const cuts=[0,10,670/30]
+const cuts=[0,370/30,38.1]
 let t=0,last=0,stopped=reduced
 function playback(){
  pause.classList.toggle('play',film.paused)
@@ -50,8 +50,8 @@ if(reduced){film.autoplay=false;film.pause()}else playFilm()
 playback()
 function updateScene(){
  const time=film.currentTime
- const index=time<10?0:time<cuts[2]?1:2
- film.classList.toggle('molecules',index===0)
+ const index=time<cuts[1]?0:time<cuts[2]?1:2
+ film.classList.toggle('molecules',index===2)
  clips.forEach((b,i)=>{
    b.setAttribute('aria-pressed',i===index)
    const end=cuts[i+1]||film.duration||48.1
@@ -95,7 +95,7 @@ all('.stage').forEach(card=>{
 function frame(now){
  const dt=Math.min(.05,(now-last)/1000);last=now
  if(!stopped)t+=dt
- if(!film.paused)film.classList.toggle("molecules",film.currentTime<9.96)
+ if(!film.paused)film.classList.toggle("molecules",film.currentTime>=cuts[2])
 
  if(now-lastPaint>32){
    topics.forEach((el,i)=>{if(visible.has(el))art(el,i,t)})

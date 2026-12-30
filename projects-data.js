@@ -8,7 +8,7 @@ window.PROJECTS = [
     subtitle: 'Neural Networks Research Lab',
     year: '2026',
     tags: ['Web Design', 'Front-end'],
-    image: '/Images/axora.webp?v=film1',
+    image: '/Images/axora.webp?v=research',
     summary: 'A fictional research lab with an interactive neural network experiment.',
     did: ['Visual identity', 'Landing page design', 'Responsive front-end', 'Data visualization'],
     details: ['Type: Scientific research lab', 'Format: Landing page', 'Hosting: GitHub Pages', 'Status: Live'],

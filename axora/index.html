@@ -6,13 +6,13 @@
 <meta name="description" content="An interactive fictional research lab exploring how neural networks learn from noisy signals. Run a small network in your browser.">
 <meta name="theme-color" content="#041825"><link rel="icon" href="mark.svg">
 <link rel="preload" href="type.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=film1"><script defer src="lab.js?v=film1"></script>
-<script defer src="experiment.js"></script></head>
+<link rel="stylesheet" href="style.css?v=cortex"><script defer src="lab.js?v=cortex"></script>
+<script defer src="experiment.js?v=cortex"></script></head>
 <body>
 <svg style="position:absolute;width:0;height:0" aria-hidden="true"><symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8" stroke="currentColor" fill="none" stroke-width="1.6"/></symbol></svg>
 <main>
 <section id="top" class="dark">
-<video id="film" src="hero.mp4" poster="poster.webp" autoplay loop muted playsinline aria-hidden="true"></video>
+<video id="film" src="research.mp4" poster="research.webp" autoplay loop muted playsinline aria-hidden="true"></video>
 <header><a class="brand" href="#top"><img src="mark.svg" alt="">Axora Lab</a>
 <nav id="links"><a href="#research">Research</a><a href="#method">Method</a><a href="#experiment">Experiment</a><a href="#papers">Publications</a><a href="#people">People</a></nav>
 <a class="contact pill" href="#contact">Contact <svg class="up"><use href="#arrow"/></svg></a>
@@ -25,7 +25,7 @@
 </div>
 <div class="base">
 <div class="clips" role="group" aria-label="Background scenes">
-<button aria-label="Molecular animation"></button><button aria-label="Researcher at work"></button><button aria-label="Microscope close-up"></button>
+<button aria-label="Researcher at work"></button><button aria-label="Microscope close-up"></button><button aria-label="Blue molecular animation"></button>
 </div>
 <button id="pause" aria-label="Pause video"><i></i></button>
 </div>
@@ -65,16 +65,28 @@
 <section class="pad" id="experiment">
 <div class="micro label">03 / Live experiment</div>
 <h2>Recover the rhythm</h2>
-<p>Can a small network learn a smooth curve from scattered points? Adjust its width or add noise to start a new run.</p>
+<p>Train a neural network to recover a sine wave from noisy samples. Adjust either slider to start a new run.</p>
+<div class="atlas">
+<div class="scan">
+<img loading="lazy" src="cortex.webp" alt="Illustrative X-ray style brain with a color window over the cortex">
+<svg viewBox="0 0 500 500" aria-hidden="true">
+<g class="wires"><path d="M-50 105H50L106 161 M550 105H430L328 158 M-50 340H91L169 292 M550 340H440L394 294"/></g>
+<g class="wires compact"><path d="M50 -15V45L106 161 M450 -15V45L328 158 M50 515V410L169 292 M450 515V410L394 294"/></g>
+<g class="pins"><rect x="88" y="143" width="36" height="36"/><rect x="148" y="271" width="42" height="42"/><rect x="376" y="276" width="36" height="36"/><circle cx="106" cy="161" r="4"/><circle cx="328" cy="158" r="4"/><circle cx="169" cy="292" r="4"/><circle cx="394" cy="294" r="4"/></g>
+<path d="M106 161L169 292L394 294L328 158" class="mesh"/>
+</svg>
+<div class="micro scan-tag">Model / 01</div></div>
+<div class="note"><label for="noise">Input noise <output id="level"></output></label><p>Add random variation to the 48 samples the network sees.</p><input id="noise" type="range" min="0" max="90" value="25" step="5"></div>
+<div class="note"><label for="width">Hidden units <output id="count"></output></label><p>Combine more responses to fit the bends in the wave.</p><input id="width" type="range" min="1" max="16" value="6"></div>
+<div class="note"><div>Epoch <output id="epoch">0</output></div><p>Each pass through the samples updates the network weights.</p></div>
+<div class="note"><div>Signal error <output id="error"></output></div><p>Lower values mean the prediction follows the clean wave more closely.</p></div>
+</div>
+<div class="micro guide">Illustrative brain · Synthetic data</div>
 <div class="bench"><div class="plot">
 <div class="key"><span>Samples</span><span>Network</span><span>True signal</span></div>
 <canvas id="chart" role="img" aria-label="Network prediction compared with training samples and the true sine wave"></canvas>
-<div class="stats micro"><span>Epoch <output id="epoch">0</output></span><span>Signal error <output id="error"></output></span></div>
 </div>
-<div class="settings">
-<div class="micro beacon" id="status">Training</div>
-<label for="width">Hidden units <output id="count"></output></label><input id="width" type="range" min="1" max="16" value="6">
-<label for="noise">Noise <output id="level"></output></label><input id="noise" type="range" min="0" max="90" value="25" step="5">
+<div class="settings"><div class="micro beacon" id="status">Training</div>
 <div><button id="train" class="pill">Pause</button><button id="reset">Reset ↺</button></div>
 </div></div>
 <details><summary>How to read this experiment</summary><p>Each epoch updates a single hidden layer of tanh units and a linear output using all 48 samples. The dashed curve is the clean sine wave. Training sees only the dots. Signal error is the mean squared distance between the prediction and the clean wave at 201 evenly spaced points.</p><p>Try one unit, then eight. A single tanh unit can only rise or fall. Several can combine to follow both bends. Reset restores the original settings and repeats the same run.</p></details>

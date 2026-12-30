@@ -72,10 +72,12 @@ function start(){
 width.oninput=noise.oninput=start
 train.onclick=()=>epoch===limit?start():state(!running)
 $('#reset').onclick=()=>{width.value=6;noise.value=25;start()}
+const scan=$('.scan')
+observer.observe(scan)
 new ResizeObserver(draw).observe(chart)
 start()
 setInterval(()=>{
- if(!running||!visible.has(chart)||document.hidden)return
+ if(!running||(!visible.has(chart)&&!visible.has(scan))||document.hidden)return
  for(let j=0;j<3&&epoch<limit;j++)step()
  draw()
  if(epoch===limit)state(false)
