@@ -9,7 +9,7 @@ window.PROJECTS = [
     year: '2026',
     tags: ['Web Design', 'Front-end'],
     image: '/Images/axora.webp?v=white',
-    summary: 'A fictional research lab with an interactive neural network experiment.',
+    summary: 'A fictional research lab presenting a neural network study and downloadable training data.',
     did: ['Visual identity', 'Landing page design', 'Responsive front-end', 'Data visualization'],
     details: ['Type: Scientific research lab', 'Format: Landing page', 'Hosting: GitHub Pages', 'Status: Live'],
     live: 'https://eshgin.com/axora/',

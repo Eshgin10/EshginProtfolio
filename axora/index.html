@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Axora Lab — Neural Systems Research</title>
-<meta name="description" content="An interactive fictional research lab exploring how neural networks learn from noisy signals. Run a small network in your browser.">
+<meta name="description" content="A fictional research lab exploring how neural networks learn from noisy signals. Explore a signal recovery study and its results.">
 <meta name="theme-color" content="#041825"><link rel="icon" href="mark.svg">
 <link rel="preload" href="type.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=tools1"><script defer src="lab.js?v=seven"></script>
-<script defer src="experiment.js?v=data1"></script></head>
+<link rel="stylesheet" href="style.css?v=static1"><script defer src="lab.js?v=seven"></script>
+</head>
 <body>
 <svg style="position:absolute;width:0;height:0" aria-hidden="true"><filter id="clear-black" color-interpolation-filters="sRGB"><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  2 2 2 0 -0.22"/></filter><symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8" stroke="currentColor" fill="none" stroke-width="1.6"/></symbol></svg>
 <main>
@@ -63,9 +63,9 @@
 </div>
 </section>
 <section class="pad" id="experiment">
-<div class="micro label">03 / Live experiment</div>
+<div class="micro label">03 / Experiment</div>
 <h2>Recover the rhythm</h2>
-<p>Train a neural network to recover a sine wave from noisy samples. Adjust either slider to start a new run.</p>
+<p>A small neural network learned to reconstruct a sine wave from 48 noisy samples.</p>
 <div class="atlas">
 <div class="scan">
 <img loading="lazy" src="cortex.webp" alt="Illustrative X-ray style brain with a color window over the cortex">
@@ -76,24 +76,20 @@
 <path d="M106 161L169 292L394 294L328 158" class="mesh"/>
 </svg>
 <div class="micro scan-tag">Model / 01</div></div>
-<div class="note"><label for="noise">Input noise <output id="level"></output></label><p>Add random variation to the 48 samples the network sees.</p><input id="noise" type="range" min="0" max="90" value="25" step="5"></div>
-<div class="note"><label for="width">Hidden units <output id="count"></output></label><p>Combine more responses to fit the bends in the wave.</p><input id="width" type="range" min="1" max="16" value="6"></div>
-<div class="note"><div>Epoch <output id="epoch">0</output></div><p>Each pass through the samples updates the network weights.</p></div>
-<div class="note"><div>Signal error <output id="error"></output></div><p>Lower values mean the prediction follows the clean wave more closely.</p></div>
+<div class="note"><div>Input noise <strong>25%</strong></div><p>Random noise shifted each sample by up to a quarter of the wave’s amplitude.</p></div>
+<div class="note"><div>Hidden units <strong>6</strong></div><p>Six units combined their responses to fit the peaks and troughs.</p></div>
+<div class="note"><div>Epochs <strong>1,200</strong></div><p>Each pass through the samples updated the network weights.</p></div>
+<div class="note"><div>Signal error <strong>0.0066</strong></div><p>We compared the prediction with the clean wave at 201 points.</p></div>
 </div>
 <div class="micro guide">Illustrative brain · Synthetic data</div>
-<div class="settings"><div class="micro beacon" id="status">Training</div>
-<div><button id="train" class="pill">Pause</button><button id="reset" class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 5v6h6M4 11a8 8 0 1 1 2 7"/></svg>Reset</button></div>
-</div>
-<details><summary>How to read this experiment</summary><p>Each epoch updates a single hidden layer of tanh units and a linear output using all 48 samples. The network trains on noisy samples. We keep the clean sine wave separate to measure how well it learns. Signal error is the mean squared distance between the prediction and the clean wave at 201 evenly spaced points.</p><p>Try one unit, then eight. A single tanh unit can only rise or fall. Several can combine to follow both bends. Reset restores the original settings and repeats the same run.</p></details>
 </section>
 <section id="data" aria-labelledby="data-heading">
 <img src="neuron.webp" loading="lazy" alt="Ink illustration of a neuron and its branching dendrites">
 <div class="data-title"><div class="micro label">04 / Synthetic signal</div><h2 id="data-heading">Lab data</h2></div>
 <div class="reading"><span class="micro">01 / Input</span><strong id="sample-count">48</strong><p><mark>Training samples</mark> from one cycle of a sine wave, with <span id="sample-noise">25%</span> added noise.</p></div>
 <div class="reading"><span class="micro">02 / Model</span><strong id="parameter-count">19</strong><p><mark>Trainable parameters</mark> across <span id="unit-count">6 hidden units</span> and one output.</p></div>
-<div class="reading"><span class="micro">03 / Result</span><strong id="run-error">—</strong><p><mark>Mean squared error</mark> against the clean signal at 201 points. Lower is better.</p></div>
-<a href="#experiment">Adjust the experiment <svg class="up"><use href="#arrow"/></svg></a>
+<div class="reading"><span class="micro">03 / Result</span><strong id="run-error">0.0066</strong><p><mark>Mean squared error</mark> against the clean signal at 201 points. Lower is better.</p></div>
+<a href="#experiment">View experiment <svg class="up"><use href="#arrow"/></svg></a>
 </section>
 <section class="pad" id="papers"><div class="micro label">05 / Sample publications</div>
 <div class="paper-head"><h2 id="paper-title">Publications</h2>
@@ -140,14 +136,14 @@
 <section class="pad" id="tools" aria-labelledby="tools-heading">
 <div class="micro label">06 / Resources</div>
 <h2 id="tools-heading">Tools and Open Source</h2>
-<div class="tools-intro"><p>Train a small network in your browser or download the data and code to repeat the experiment locally.</p>
+<div class="tools-intro"><p>Explore the results or download the data and code to repeat the experiment locally.</p>
 <a href="https://github.com/Eshgin10/EshginProtfolio/tree/main/axora" target="_blank" rel="noopener">Browse files <svg class="up" aria-hidden="true"><use href="#arrow"/></svg></a></div>
 <div class="tool-shelf">
 <div class="resource">
 <div class="tool-art" aria-hidden="true"><span>Signal <b>01</b></span></div>
-<div class="tool-info"><span class="featured">Featured</span><div class="micro">Interactive · Browser</div><h3>Signal recovery lab</h3>
-<p>Adjust the noise and hidden units to see how closely a network can recover a clean sine wave. The default run uses 48 samples with 25% noise.</p>
-<a href="#experiment"  aria-label="Run experiment · Signal recovery lab">Run experiment <svg class="up" aria-hidden="true"><use href="#arrow"/></svg></a></div>
+<div class="tool-info"><span class="featured">Featured</span><div class="micro">Study · Results</div><h3>Signal recovery lab</h3>
+<p>See how a network with six hidden units recovered a sine wave from 48 samples with 25% noise.</p>
+<a href="#experiment"  aria-label="View experiment · Signal recovery lab">View experiment <svg class="up" aria-hidden="true"><use href="#arrow"/></svg></a></div>
 </div>
 <div class="resource">
 <div class="tool-art" aria-hidden="true"><span>Data <b>02</b></span></div>
@@ -171,8 +167,8 @@
 <section id="people" class="pad"><div><div class="micro label">07 / People · Placeholders</div><h2>Lab members</h2>
 <p>Mira Sen <small>Principal investigator</small></p><p>Leo Ito <small>Research scientist</small></p><p>Ellis Hart <small>Doctoral researcher</small></p>
 <h3>Open positions</h3><div class="micro">Placeholders · Applications closed</div>
-<details><summary>Research engineer</summary><p>Build reproducible benchmarks for signal recovery and develop interactive tools for inspecting trained networks.</p></details>
-<details><summary>Doctoral researcher</summary><p>Study how changes in the timing of a signal affect the internal activity of small neural networks.</p></details></div>
+<div class="closed-role">Research engineer<svg class="up" aria-hidden="true"><use href="#arrow"/></svg></div>
+<div class="closed-role">Doctoral researcher<svg class="up" aria-hidden="true"><use href="#arrow"/></svg></div></div>
 <img loading="lazy" src="lab.webp" alt="Illustration of a researcher working at a microscope">
 </section>
 </main>

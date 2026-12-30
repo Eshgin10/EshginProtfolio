@@ -177,7 +177,7 @@ window.PROJECTS_AZ = {
   'workflow-automation': { subtitle: 'Google Sheets və Gmail avtomatlaşdırması', summary: 'Google Sheets və Gmail arasında iş axınını avtomatlaşdıran inteqrasiya.' },
   'attendance-tracker': { subtitle: 'Davamiyyət izləmə tətbiqi', summary: 'Davamiyyəti qeydə almaq və izləmək üçün veb tətbiq.' },
   'military-ai': { subtitle: 'Korporativ AI həlləri', summary: 'AI əməliyyat platforması üçün müəssisə səviyyəli lendinq səhifəsi.' },
-  'axora': { subtitle: 'Neyron şəbəkələri üzrə tədqiqat laboratoriyası', summary: 'Neyron şəbəkələri ilə interaktiv təcrübə aparmağa imkan verən uydurma laboratoriya.' },
+  'axora': { subtitle: 'Neyron şəbəkələri üzrə tədqiqat laboratoriyası', summary: 'Neyron şəbəkələri üzrə tədqiqat və yüklənə bilən təlim məlumatları təqdim edən uydurma laboratoriya.' },
   'bitplay': { subtitle: 'Brauzerdə oyun yaratma platforması', summary: 'Oyun ideyanızı təsvir edin və brauzerdə oynayın.' },
   'folio': { subtitle: 'Ev üçün ağıllı yaddaş düyməsi', summary: 'Ev sakinlərinin həftələr əvvəl yadda saxlanmış məlumatları soruşa bildiyi ortaq yaddaş düyməsi.' },
   'codeflow': { subtitle: 'AI kodlaşdırma köməkçisi', summary: 'AI kodlaşdırma köməkçisi üçün təqdimat səhifəsi.' },
