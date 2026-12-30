@@ -131,8 +131,8 @@ const revealObserver = new IntersectionObserver((entries) => {
 document.querySelectorAll('.reveal-text').forEach(el => revealObserver.observe(el));
 
 function initGallery() {
-  const grid = document.getElementById('gallery-grid');
-  if (!grid) return;
+  const track = document.getElementById('gallery-track');
+  if (!track) return;
   const projects = (window.PROJECTS || []).filter(p => p.group === 'gallery');
   // Screen corners clockwise from top left, in the mockup's native pixels.
   const devices = {
@@ -174,9 +174,7 @@ function initGallery() {
     link.href = project.live;
     link.target = '_blank';
     link.rel = 'noopener';
-    link.innerHTML = '<div class="tile-preview"><img alt=""></div>' +
-      '<div class="tile-caption"><h3></h3><p></p>' +
-      '<svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 19 19 5M5 5h14v14"/></svg></div>';
+    link.innerHTML = '<div class="tile-preview"><img alt=""></div>';
     const img = link.querySelector('img');
     if (index >= 3) img.loading = 'lazy';
     const device = scenes[project.slug];
@@ -197,16 +195,40 @@ function initGallery() {
       fitScenes.observe(preview);
     }
     img.src = project.image;
-    grid.append(link);
+    track.append(link);
     return link;
   });
   const translate = () => tiles.forEach((tile, index) => {
     const project = LNG.project(projects[index]);
-    tile.querySelector('h3').textContent = project.title;
-    tile.querySelector('p').textContent = project.subtitle;
+    tile.querySelector('img').alt = project.title + ' — ' + project.subtitle;
   });
   translate();
   window.addEventListener('langchange', translate);
+
+  const prev = document.getElementById('gallery-prev');
+  const next = document.getElementById('gallery-next');
+  const behavior = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
+  function updateControls() {
+    prev.disabled = track.scrollLeft < 2;
+    next.disabled = track.scrollLeft >= track.scrollWidth - track.clientWidth - 2;
+  }
+  function move(direction) {
+    const ordered = direction > 0 ? tiles : [...tiles].reverse();
+    const target = ordered.find(tile => direction * (tile.offsetLeft - track.scrollLeft) > 2);
+    if (target) track.scrollTo({left: target.offsetLeft, behavior: behavior()});
+  }
+  prev.onclick = () => move(-1);
+  next.onclick = () => move(1);
+  track.addEventListener('keydown', event => {
+    if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+    event.preventDefault();
+    const direction = event.key === 'ArrowRight' ? 1 : -1;
+    if (event.target === track) move(direction);
+    else tiles[tiles.indexOf(event.target) + direction]?.focus();
+  });
+  track.addEventListener('scroll', updateControls, {passive: true});
+  new ResizeObserver(updateControls).observe(track);
+  updateControls();
 }
 
 // Featured Work: vertical 3D curved image stage; clicking a row slides a detail sheet over the page.
