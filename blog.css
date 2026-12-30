@@ -59,3 +59,5 @@ html:has(#post-reader[open]) { overflow: hidden; }
 .post-body h3 { font-size: 1.45em; }
 .post-body h4 { font-size: 1.13em; }
 #Blog .notes-head { flex-wrap: nowrap; align-items: center; }
+
+.note-cover img[src$="note-rtu.webp"] { object-position: 64% 76%; }
