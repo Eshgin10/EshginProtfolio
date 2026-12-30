@@ -6,7 +6,7 @@
 <meta name="description" content="An interactive fictional research lab exploring how neural networks learn from noisy signals. Run a small network in your browser.">
 <meta name="theme-color" content="#041825"><link rel="icon" href="mark.svg">
 <link rel="preload" href="type.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=white2"><script defer src="lab.js?v=seven"></script>
+<link rel="stylesheet" href="style.css?v=tools1"><script defer src="lab.js?v=seven"></script>
 <script defer src="experiment.js?v=data1"></script></head>
 <body>
 <svg style="position:absolute;width:0;height:0" aria-hidden="true"><filter id="clear-black" color-interpolation-filters="sRGB"><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  2 2 2 0 -0.22"/></filter><symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8" stroke="currentColor" fill="none" stroke-width="1.6"/></symbol></svg>
@@ -14,7 +14,7 @@
 <section id="top" class="dark">
 <video id="film" src="research.mp4" poster="research.webp" autoplay loop muted playsinline aria-hidden="true"></video>
 <header><a class="brand" href="#top"><img src="mark.svg" alt="">Axora Lab</a>
-<nav id="links"><a href="#research">Research</a><a href="#method">Method</a><a href="#experiment">Experiment</a><a href="#data">Data</a><a href="#papers">Publications</a><a href="#people">People</a></nav>
+<nav id="links"><a href="#research">Research</a><a href="#method">Method</a><a href="#experiment">Experiment</a><a href="#data">Data</a><a href="#papers">Publications</a><a href="#tools">Tools</a><a href="#people">People</a></nav>
 <a class="contact pill" href="#contact">Contact <svg class="up"><use href="#arrow"/></svg></a>
 <button id="menu" aria-expanded="false" aria-controls="links">Menu</button></header>
 <div class="intro">
@@ -137,7 +137,38 @@
 <span class="byline"><time>2022</time><span>M. Sen, E. Hart</span><span class="toggle" aria-hidden="true"></span></span></summary>
 <p>Sample abstract · We train a network on a slow rhythm and then double the frequency. We compare the number of examples needed to adapt with the number needed to train a fresh model.</p></details>
 </div></section>
-<section id="people" class="pad"><div><div class="micro label">06 / People · Placeholders</div><h2>Lab members</h2>
+<section class="pad" id="tools" aria-labelledby="tools-heading">
+<div class="micro label">06 / Resources</div>
+<h2 id="tools-heading">Tools and Open Source</h2>
+<div class="tools-intro"><p>Train a small network in your browser or download the data and code to repeat the experiment locally.</p>
+<a href="https://github.com/Eshgin10/EshginProtfolio/tree/main/axora" target="_blank" rel="noopener">Browse files <svg class="up" aria-hidden="true"><use href="#arrow"/></svg></a></div>
+<div class="tool-shelf">
+<div class="resource">
+<div class="tool-art" aria-hidden="true"><span>Signal <b>01</b></span></div>
+<div class="tool-info"><span class="featured">Featured</span><div class="micro">Interactive · Browser</div><h3>Signal recovery lab</h3>
+<p>Adjust the noise and hidden units to see how closely a network can recover a clean sine wave. The default run uses 48 samples with 25% noise.</p>
+<a href="#experiment"  aria-label="Run experiment · Signal recovery lab">Run experiment <svg class="up" aria-hidden="true"><use href="#arrow"/></svg></a></div>
+</div>
+<div class="resource">
+<div class="tool-art" aria-hidden="true"><span>Data <b>02</b></span></div>
+<div class="tool-info"><div class="micro">CSV · 48 samples</div><h3>Noisy signal dataset</h3>
+
+<a href="signal-samples.csv" download aria-label="Download · Noisy signal dataset">Download <svg class="down" aria-hidden="true"><use href="#arrow"/></svg></a></div>
+</div>
+<div class="resource">
+<div class="tool-art" aria-hidden="true"><span>Model <b>03</b></span></div>
+<div class="tool-info"><div class="micro">Node.js · ZIP</div><h3>Standalone training script</h3>
+
+<a href="signal-model.zip" download aria-label="Download · Standalone training script">Download <svg class="down" aria-hidden="true"><use href="#arrow"/></svg></a></div>
+</div>
+<div class="resource">
+<div class="tool-art" aria-hidden="true"><span>Code <b>04</b></span></div>
+<div class="tool-info"><div class="micro">Open source · GitHub</div><h3>TensorFlow Playground</h3>
+
+<a href="https://github.com/tensorflow/playground" target="_blank" rel="noopener" aria-label="View source · TensorFlow Playground">View source <svg class="up" aria-hidden="true"><use href="#arrow"/></svg></a></div>
+</div>
+</div></section>
+<section id="people" class="pad"><div><div class="micro label">07 / People · Placeholders</div><h2>Lab members</h2>
 <p>Mira Sen <small>Principal investigator</small></p><p>Leo Ito <small>Research scientist</small></p><p>Ellis Hart <small>Doctoral researcher</small></p>
 <h3>Open positions</h3><div class="micro">Placeholders · Applications closed</div>
 <details><summary>Research engineer</summary><p>Build reproducible benchmarks for signal recovery and develop interactive tools for inspecting trained networks.</p></details>
@@ -145,10 +176,8 @@
 <img loading="lazy" src="lab.webp" alt="Illustration of a researcher working at a microscope">
 </section>
 </main>
-<footer class="pad dark" id="contact"><div class="micro label">07 / Contact</div><h2>Research inquiries</h2>
+<footer class="pad dark" id="contact"><div class="micro label">08 / Contact</div><h2>Research inquiries</h2>
 <a class="mail" href="mailto:hello@axora.example">hello@axora.example <svg class="up"><use href="#arrow"/></svg></a>
 <p>Axora Lab is a fictional portfolio project. This address is illustrative.</p>
 <div><a class="brand" href="#top"><img src="mark.svg" alt="">Axora Lab</a><a href="#top">Back to top ↑</a></div></footer>
 </body></html>
-
-
