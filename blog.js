@@ -114,7 +114,8 @@ function initBlog() {
   let current = -1;
   const endpoint = 'https://eshgin-blog-reads.eshginpersonal.workers.dev/reads';
   const totals = new Map();
-  const seen = new Set();
+  const lastReads = new Map();
+  const cooldown = 30 * 60 * 1000;
   let timer;
 
   function showStats(container, index) {
@@ -136,16 +137,21 @@ function initBlog() {
     const options = {credentials: 'omit', referrerPolicy: 'no-referrer'};
     const key = 'blog:read:' + slug;
     if (slug) {
-      let first = !seen.has(slug);
-      try { first = first && !localStorage.getItem(key); } catch {}
+      // Older versions saved "1" for returning readers, before timestamps.
+      let last = lastReads.get(slug) || 0;
+      try { last = Math.max(last, Number(localStorage.getItem(key)) || 0); } catch {}
+      const first = last === 0;
+      const elapsed = Date.now() - last;
+      if (!first && elapsed >= 0 && elapsed < cooldown) return;
       Object.assign(options, {method: 'POST', keepalive: true, body: JSON.stringify({slug, first})});
     }
     try {
       const response = await fetch(endpoint, options);
       if (!response.ok) return;
       if (slug) {
-        seen.add(slug);
-        try { localStorage.setItem(key, '1'); } catch {}
+        const now = Date.now();
+        lastReads.set(slug, now);
+        try { localStorage.setItem(key, String(now)); } catch {}
       }
       for (const row of await response.json()) {
         if (!totals.has(row.slug) || row.reads >= totals.get(row.slug).reads) totals.set(row.slug, row);
@@ -162,7 +168,13 @@ function initBlog() {
     timer = setTimeout(() => {
       if (!reader.open || document.hidden) return;
       counted = true;
-      syncCounts(blogPosts[current].slug);
+      const slug = blogPosts[current].slug;
+      // Serialize simultaneous reads across tabs before checking the timestamp.
+      if (navigator.locks) {
+        navigator.locks.request('blog:read:' + slug, () => syncCounts(slug)).catch(() => {});
+      } else {
+        syncCounts(slug);
+      }
     }, 5000);
   }
   document.addEventListener('visibilitychange', scheduleRead);
