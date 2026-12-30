@@ -133,7 +133,7 @@ document.querySelectorAll('.reveal-text').forEach(el => revealObserver.observe(e
 function initGallery() {
   const track = document.getElementById('gallery-track');
   if (!track) return;
-  const projects = (window.PROJECTS || []).filter(p => p.group === 'gallery');
+  const projects = (window.PROJECTS || []).filter(p => p.group === 'gallery' || p.galleryImage);
   // Screen corners clockwise from top left, in the mockup's native pixels.
   const devices = {
     metal:    [736, 551, [152,175, 552,48, 544,337, 125,441]],
@@ -143,7 +143,7 @@ function initGallery() {
     concrete: [736, 775, [126,178, 479,106, 536,345, 195,446]],
   };
   const scenes = {
-    axora: 'metal', bitplay: 'neon', folio: 'stone', codeflow: 'silver',
+    utopia: 'silver', axora: 'metal', bitplay: 'neon', folio: 'stone', codeflow: 'silver',
     'aura-nft': 'concrete', horizon: 'stone', cortex: 'neon',
     'aether-robotics': 'metal', scribex: 'concrete', 'triarii-growth': 'silver'
   };
@@ -194,7 +194,7 @@ function initGallery() {
       preview.append(scene);
       fitScenes.observe(preview);
     }
-    img.src = project.image;
+    img.src = project.galleryImage || project.image;
     track.append(link);
     return link;
   });

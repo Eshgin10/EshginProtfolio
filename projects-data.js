@@ -147,6 +147,7 @@ window.PROJECTS.unshift(
   {
     group: 'featured',
     slug: 'utopia',
+    galleryImage: '/Images/uos-landing.webp',
     title: 'Utopia',
     subtitle: 'AI operating system for Windows \u00b7 Junction 2026',
     year: '2026',
