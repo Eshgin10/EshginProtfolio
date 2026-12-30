@@ -6,7 +6,7 @@
 <meta name="description" content="An interactive fictional research lab exploring how neural networks learn from noisy signals. Run a small network in your browser.">
 <meta name="theme-color" content="#041825"><link rel="icon" href="mark.svg">
 <link rel="preload" href="type.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=cortex"><script defer src="lab.js?v=cortex"></script>
+<link rel="stylesheet" href="style.css?v=papers"><script defer src="lab.js?v=cortex"></script>
 <script defer src="experiment.js?v=cortex"></script></head>
 <body>
 <svg style="position:absolute;width:0;height:0" aria-hidden="true"><symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8" stroke="currentColor" fill="none" stroke-width="1.6"/></symbol></svg>
@@ -93,10 +93,23 @@
 </section>
 <section class="pad" id="papers"><div class="micro label">04 / Sample publications</div>
 <h2>Publications</h2>
-<details><summary><time>2026</time><span>What survives a shift in sensor noise?<small>M. Sen, E. Hart</small></span></summary><p>Sample abstract · We train on synthetic recordings with independent noise, then introduce slow drift at test time. Comparing the two error curves helps isolate the cost of a change in noise structure.</p></details>
-<details><summary><time>2025</time><span>Tracing a rhythm through a hidden layer<small>L. Ito, M. Sen</small></span></summary><p>Sample abstract · We silence one hidden unit at a time and measure where the reconstructed waveform changes. The resulting maps link individual units to specific parts of a cycle.</p></details>
-<details><summary><time>2024</time><span>How wide is wide enough for a single cycle?<small>E. Hart, L. Ito</small></span></summary><p>Sample abstract · We sweep the width of small networks across repeated runs. We compare prediction error on the clean curve with error on the noisy observations used for training.</p></details>
-</section>
+<div class="papers-grid">
+<details>
+<summary><span class="cover">Sensor<br>Noise</span>
+<span class="question">What survives a shift in sensor noise?</span>
+<span class="byline"><time>2026</time><span>M. Sen, E. Hart</span><span class="toggle" aria-hidden="true"></span></span></summary>
+<p>Sample abstract · We train on synthetic recordings with independent noise, then introduce slow drift at test time. Comparing the two error curves helps isolate the cost of a change in noise structure.</p></details>
+<details>
+<summary><span class="cover">Hidden<br>Rhythms</span>
+<span class="question">Tracing a rhythm through a hidden layer</span>
+<span class="byline"><time>2025</time><span>L. Ito, M. Sen</span><span class="toggle" aria-hidden="true"></span></span></summary>
+<p>Sample abstract · We silence one hidden unit at a time and measure where the reconstructed waveform changes. The resulting maps link individual units to specific parts of a cycle.</p></details>
+<details>
+<summary><span class="cover">Network<br>Width</span>
+<span class="question">How wide is wide enough for a single cycle?</span>
+<span class="byline"><time>2024</time><span>E. Hart, L. Ito</span><span class="toggle" aria-hidden="true"></span></span></summary>
+<p>Sample abstract · We sweep the width of small networks across repeated runs. We compare prediction error on the clean curve with error on the noisy observations used for training.</p></details>
+</div></section>
 <section id="people" class="pad"><div><div class="micro label">05 / People · Placeholders</div><h2>Lab members</h2>
 <p>Mira Sen <small>Principal investigator</small></p><p>Leo Ito <small>Research scientist</small></p><p>Ellis Hart <small>Doctoral researcher</small></p>
 <h3>Open positions</h3><div class="micro">Placeholders · Applications closed</div>
