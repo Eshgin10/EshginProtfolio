@@ -6,13 +6,13 @@
 <meta name="description" content="An interactive fictional research lab exploring how neural networks learn from noisy signals. Run a small network in your browser.">
 <meta name="theme-color" content="#041825"><link rel="icon" href="mark.svg">
 <link rel="preload" href="type.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=stages"><script defer src="lab.js?v=stages"></script>
+<link rel="stylesheet" href="style.css?v=film1"><script defer src="lab.js?v=film1"></script>
 <script defer src="experiment.js"></script></head>
 <body>
 <svg style="position:absolute;width:0;height:0" aria-hidden="true"><symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8" stroke="currentColor" fill="none" stroke-width="1.6"/></symbol></svg>
 <main>
 <section id="top" class="dark">
-<canvas id="brain" aria-hidden="true"></canvas>
+<video id="film" src="hero.mp4" poster="poster.webp" autoplay loop muted playsinline aria-hidden="true"></video>
 <header><a class="brand" href="#top"><img src="mark.svg" alt="">Axora Lab</a>
 <nav id="links"><a href="#research">Research</a><a href="#method">Method</a><a href="#experiment">Experiment</a><a href="#papers">Publications</a><a href="#people">People</a></nav>
 <a class="contact pill" href="#contact">Contact <svg class="up"><use href="#arrow"/></svg></a>
@@ -24,8 +24,10 @@
 <a class="pill primary" href="#research">Explore research <svg class="down"><use href="#arrow"/></svg></a>
 </div>
 <div class="base">
-<div class="monitor micro"><canvas id="wave" width="192" height="70"></canvas>Network activity</div>
-<div class="actions"><button id="pulse"><span class="target"></span>Stimulate network</button><button id="pause" aria-label="Pause animation"><i></i></button></div>
+<div class="clips" role="group" aria-label="Background scenes">
+<button aria-label="Molecular animation"></button><button aria-label="Researcher at work"></button><button aria-label="Microscope close-up"></button>
+</div>
+<button id="pause" aria-label="Pause video"><i></i></button>
 </div>
 </section>
 <section id="research" class="pad">
