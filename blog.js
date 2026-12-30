@@ -195,7 +195,7 @@ function initBlog() {
 
   function route() {
     if (location.hash === '#Projects') return location.replace('work.html#Projects');
-    if (location.hash === '#FeaturedProjects') return location.replace('work.html');
+    if (location.hash === '#FeaturedProjects') return location.replace('work.html#FeaturedProjects');
     const previousPost = current;
     current = blogPosts.findIndex(post => '#' + post.slug === location.hash);
     if (current >= 0) {

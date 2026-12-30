@@ -100,120 +100,6 @@ window.addEventListener('scroll', () => {
   }
 });
 
-// Wait for DOM to be fully loaded
-document.addEventListener('DOMContentLoaded', function () {
-  // Get slider elements
-  const track = document.querySelector('.slider-track');
-  const slides = document.querySelectorAll('.slide');
-  const nextButton = document.querySelector('.next-arrow');
-  const prevButton = document.querySelector('.prev-arrow');
-  const dots = document.querySelectorAll('.dot');
-
-  if (!track || !slides.length) return;
-
-  let touchStartX = 0;
-  let touchEndX = 0;
-
-  // Initialize current slide index
-  let currentSlide = 0;
-  const slideCount = slides.length;
-
-  // Set up initial position
-  updateSlider();
-
-  // Function to update slider position
-  function updateSlider() {
-    // Calculate the percentage to move
-    const slidePercentage = -(currentSlide * (100 / slideCount));
-
-    // Apply transform to move the slider
-    track.style.transform = `translateX(${slidePercentage}%)`;
-
-    // Update active dot
-    dots.forEach((dot, index) => {
-      if (index === currentSlide) {
-        dot.classList.add('active');
-      } else {
-        dot.classList.remove('active');
-      }
-    });
-  }
-
-  // Event listeners for navigation buttons
-  if (nextButton) nextButton.addEventListener('click', function () {
-    currentSlide = (currentSlide + 1) % slideCount;
-    updateSlider();
-  });
-
-  if (prevButton) prevButton.addEventListener('click', function () {
-    currentSlide = (currentSlide - 1 + slideCount) % slideCount;
-    updateSlider();
-  });
-
-  // Event listeners for dots
-  dots.forEach((dot, index) => {
-    dot.addEventListener('click', function () {
-      currentSlide = index;
-      updateSlider();
-    });
-  });
-
-  // Auto-play functionality
-  let slideInterval = setInterval(function () {
-    currentSlide = (currentSlide + 1) % slideCount;
-    updateSlider();
-  }, 5000);
-
-  // Pause auto-play on hover
-  const sliderContainer = document.querySelector('.slider-container');
-
-  if (sliderContainer) {
-    sliderContainer.addEventListener('mouseenter', function () {
-      clearInterval(slideInterval);
-    });
-
-    sliderContainer.addEventListener('mouseleave', function () {
-      slideInterval = setInterval(function () {
-        currentSlide = (currentSlide + 1) % slideCount;
-        updateSlider();
-      }, 5000);
-    });
-
-    // Touch swipe support for mobile
-    sliderContainer.addEventListener('touchstart', function (e) {
-      touchStartX = e.changedTouches[0].screenX;
-    });
-
-    sliderContainer.addEventListener('touchend', function (e) {
-      touchEndX = e.changedTouches[0].screenX;
-      handleSwipe();
-    });
-  }
-
-  function handleSwipe() {
-    // Detect swipe direction (50px threshold)
-    if (touchEndX < touchStartX - 50) {
-      // Swiped left - go to next slide
-      currentSlide = (currentSlide + 1) % slideCount;
-    } else if (touchEndX > touchStartX + 50) {
-      // Swiped right - go to previous slide
-      currentSlide = (currentSlide - 1 + slideCount) % slideCount;
-    }
-    updateSlider();
-  }
-
-  // Add keyboard navigation
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'ArrowRight') {
-      currentSlide = (currentSlide + 1) % slideCount;
-      updateSlider();
-    } else if (e.key === 'ArrowLeft') {
-      currentSlide = (currentSlide - 1 + slideCount) % slideCount;
-      updateSlider();
-    }
-  });
-});
-
 // Contact form submission & button animation are handled via Formspree initForm hooks in index.html.
 
 // --- Chatbase Client Identification ---
@@ -244,139 +130,32 @@ const revealObserver = new IntersectionObserver((entries) => {
 
 document.querySelectorAll('.reveal-text').forEach(el => revealObserver.observe(el));
 
-// Gallery: simple slider; the track slides with a transform, neighbours sit back and fade.
 function initGallery() {
-  const slider = document.getElementById('gallery-slider');
-  const track = document.getElementById('gallery-track');
-  const prevBtn = document.getElementById('gallery-prev');
-  const nextBtn = document.getElementById('gallery-next');
-  const projects = (window.PROJECTS || []).filter((p) => p.group === 'gallery');
-  if (!slider || !track || !projects.length) return;
-
-  const N = projects.length;
-  let active = N; // start on the first slide of the middle copy
-  let startX = null;
-  let dragDx = 0;
-  let dragged = false;
-
-  // Three copies side by side; after each move we hop back to the middle copy so it never runs out.
-  const slides = [0, 1, 2].flatMap((copy) => projects.map((p) => {
-    const a = document.createElement('a');
-    if (copy !== 1) { a.setAttribute('aria-hidden', 'true'); a.tabIndex = -1; }
-    a.className = 'slide';
-    a.href = p.live || '#';
-    a.target = '_blank';
-    a.rel = 'noopener';
-    a.draggable = false;
-    a.setAttribute('aria-label', p.title + ' \u2013 ' + p.subtitle);
-    const frame = document.createElement('div');
-    frame.className = 'slide-frame';
-    const img = document.createElement('img');
-    img.src = p.image;
-    img.alt = p.title;
-    img.loading = 'lazy';
-    img.draggable = false;
-    frame.appendChild(img);
-    const cap = document.createElement('div');
-    cap.className = 'slide-caption';
-    const h = document.createElement('h3');
-    h.textContent = p.title;
-    const sub = document.createElement('p');
-    sub.textContent = p.subtitle;
-    a._sub = sub;
-    cap.append(h, sub);
-    a.append(frame, cap);
-    track.appendChild(a);
-    return a;
-  }));
-
-  const labelSlides = () => slides.forEach((a, i) => {
-    const p = LNG.project(projects[i % N]);
-    a._sub.textContent = p.subtitle;
-    a.setAttribute('aria-label', p.title + ' \u2013 ' + p.subtitle);
+  const grid = document.getElementById('gallery-grid');
+  if (!grid) return;
+  const projects = (window.PROJECTS || []).filter(p => p.group === 'gallery');
+  const tiles = projects.map((project, index) => {
+    const link = document.createElement('a');
+    link.className = 'gallery-tile';
+    link.href = project.live;
+    link.target = '_blank';
+    link.rel = 'noopener';
+    link.innerHTML = '<div class="tile-preview"><img alt=""></div>' +
+      '<div class="tile-caption"><h3></h3><p></p>' +
+      '<svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 19 19 5M5 5h14v14"/></svg></div>';
+    const img = link.querySelector('img');
+    if (index >= 3) img.loading = 'lazy';
+    img.src = project.image;
+    grid.append(link);
+    return link;
   });
-  labelSlides();
-  window.addEventListener('langchange', labelSlides);
-
-  // Distance from the viewport's left edge to where slide i should sit so it is centred.
-  const offsetFor = (i) => {
-    const s = slides[i];
-    return slider.clientWidth / 2 - (s.offsetLeft + s.offsetWidth / 2);
-  };
-
-  const counter = document.getElementById('gallery-counter');
-  const pad2 = (n) => (n < 10 ? '0' + n : '' + n);
-
-  function apply(extra, animate) {
-    track.style.transition = animate ? '' : 'none';
-    track.style.transform = 'translate3d(' + (offsetFor(active) + (extra || 0)) + 'px,0,0)';
-    slides.forEach((s, i) => s.classList.toggle('is-active', i === active));
-    if (counter) {
-      const idx = ((active % N) + N) % N + 1;
-      counter.textContent = pad2(idx) + ' / ' + pad2(N);
-    }
-  }
-
-  let settle = null;
-  function recentre() {
-    clearTimeout(settle);
-    if (active >= N && active < 2 * N) return;
-    active = ((active % N) + N) % N + N;
-    apply(0, false);
-  }
-
-  function go(i) {
-    active = i;
-    apply(0, true);
-    clearTimeout(settle);
-    settle = setTimeout(recentre, 800); // also covers throttled frames where transitionend never fires
-  }
-
-  track.addEventListener('transitionend', (e) => { if (e.target === track) recentre(); });
-
-  prevBtn.addEventListener('click', () => go(active - 1));
-  nextBtn.addEventListener('click', () => go(active + 1));
-  slider.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowLeft') { go(active - 1); e.preventDefault(); }
-    if (e.key === 'ArrowRight') { go(active + 1); e.preventDefault(); }
+  const translate = () => tiles.forEach((tile, index) => {
+    const project = LNG.project(projects[index]);
+    tile.querySelector('h3').textContent = project.title;
+    tile.querySelector('p').textContent = project.subtitle;
   });
-
-  slider.addEventListener('pointerdown', (e) => {
-    if (e.pointerType === 'mouse' && e.button !== 0) return;
-    startX = e.clientX;
-    dragDx = 0;
-    dragged = false;
-  });
-  window.addEventListener('pointermove', (e) => {
-    if (startX === null) return;
-    dragDx = e.clientX - startX;
-    if (Math.abs(dragDx) > 6) {
-      dragged = true;
-      slider.classList.add('is-dragging');
-      apply(dragDx, false);
-    }
-  });
-  const end = () => {
-    if (startX === null) return;
-    const dx = dragDx;
-    startX = null;
-    slider.classList.remove('is-dragging');
-    if (dragged && Math.abs(dx) > 60) go(active + (dx < 0 ? 1 : -1));
-    else apply(0, true);
-  };
-  window.addEventListener('pointerup', end);
-  window.addEventListener('pointercancel', end);
-
-  // A drag shouldn't count as a click on the slide underneath.
-  slider.addEventListener('click', (e) => {
-    if (dragged) { e.preventDefault(); dragged = false; return; }
-    const s = e.target.closest('.slide');
-    if (s && s !== slides[active]) { e.preventDefault(); go(slides.indexOf(s)); }
-  });
-
-  window.addEventListener('resize', () => apply(0, false));
-  window.addEventListener('load', () => apply(0, false));
-  apply(0, false);
+  translate();
+  window.addEventListener('langchange', translate);
 }
 
 // Featured Work: vertical 3D curved image stage; clicking a row slides a detail sheet over the page.
