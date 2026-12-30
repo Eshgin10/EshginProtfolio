@@ -177,6 +177,7 @@ window.PROJECTS_AZ = {
   'workflow-automation': { subtitle: 'Google Sheets və Gmail avtomatlaşdırması', summary: 'Google Sheets və Gmail arasında iş axınını avtomatlaşdıran inteqrasiya.' },
   'attendance-tracker': { subtitle: 'Davamiyyət izləmə tətbiqi', summary: 'Davamiyyəti qeydə almaq və izləmək üçün veb tətbiq.' },
   'military-ai': { subtitle: 'Korporativ AI həlləri', summary: 'AI əməliyyat platforması üçün müəssisə səviyyəli lendinq səhifəsi.' },
+  'bitplay': { subtitle: 'Brauzerdə oyun yaratma platforması', summary: 'Oyun ideyanızı təsvir edin və brauzerdə oynayın.' },
   'folio': { subtitle: 'Ev üçün ağıllı yaddaş düyməsi', summary: 'Ev sakinlərinin həftələr əvvəl yadda saxlanmış məlumatları soruşa bildiyi ortaq yaddaş düyməsi.' },
   'codeflow': { subtitle: 'AI kodlaşdırma köməkçisi', summary: 'AI kodlaşdırma köməkçisi üçün təqdimat səhifəsi.' },
   'aura-nft': { subtitle: 'NFT incəsənət qalereyası', summary: 'NFT rəqəmsal əsərləri üçün vitrin və qalereya səhifəsi.' },

@@ -3,6 +3,20 @@
 window.PROJECTS = [
   {
     group: 'gallery',
+    slug: 'bitplay',
+    title: 'Bitplay',
+    subtitle: 'Browser Game Creator',
+    year: '2026',
+    tags: ['Web Design', 'Front-end'],
+    image: '/Images/bitplay.png',
+    summary: 'Describe a game idea and play it in your browser.',
+    did: ['Landing page design', 'Responsive front-end', 'Interaction design'],
+    details: ['Type: Game creator', 'Format: Landing page', 'Hosting: GitHub Pages', 'Status: Live'],
+    live: 'https://eshgin.com/bitplay/',
+    source: ''
+  },
+  {
+    group: 'gallery',
     slug: 'folio',
     title: 'Folio One',
     subtitle: 'AI Memory Button for Home',
