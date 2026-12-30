@@ -73,7 +73,7 @@ function initBlog() {
     link.className = 'note-card';
     link.setAttribute('aria-haspopup', 'dialog');
     link.href = '#' + raw.slug;
-    const cover = raw.slug === 'studying-at-rtu' ? 'rtu.webp' : 'code.svg';
+    const cover = raw.slug === 'studying-at-rtu' ? 'rtu.webp' : 'wave.webp';
     link.innerHTML = '<div class="note-cover" aria-hidden="true"><img src="/Images/note-' + cover + '" alt=""></div>' +
       '<div class="note-copy"><span class="note-date"></span><h3></h3><p></p><span class="note-read"></span></div>';
     track.appendChild(link);
