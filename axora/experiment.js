@@ -38,7 +38,7 @@ function updateReadings(){
    err+=(predict(x)-target(x))**2/201
  }
  $('#epoch').value=epoch
- $('#error').value=err.toFixed(4)
+ $('#run-error').textContent=$('#error').value=err.toFixed(4)
 }
 function state(on){
  running=on
@@ -58,6 +58,10 @@ function start(){
     theta[n+j]=random()*1.5
     theta[2*n+j]=random()*.2/Math.sqrt(n)
  }
+ $('#sample-count').textContent=samples.length
+ $('#sample-noise').textContent=noise.value+'%'
+ $('#parameter-count').textContent=theta.length
+ $('#unit-count').textContent=n+(n===1?' hidden unit':' hidden units')
  epoch=0;state(true);updateReadings()
 }
 width.oninput=noise.oninput=start
@@ -65,10 +69,12 @@ train.onclick=()=>epoch===limit?start():state(!running)
 $('#reset').onclick=()=>{width.value=6;noise.value=25;start()}
 const scan=$('.scan')
 observer.observe(scan)
+const dataSection=$('#data')
+observer.observe(dataSection)
 
 start()
 setInterval(()=>{
- if(!running||!visible.has(scan)||document.hidden)return
+ if(!running||(!visible.has(scan)&&!visible.has(dataSection))||document.hidden)return
  for(let j=0;j<3&&epoch<limit;j++)step()
  updateReadings()
  if(epoch===limit)state(false)
