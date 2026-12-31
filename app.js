@@ -141,12 +141,13 @@ function initGallery() {
     'red-studio': [600, 527, [134,142, 465,142, 465,330, 134,330]],
     stone:    [735, 489, [239,146, 496,146, 496,314, 239,314]],
     silver:   [736, 552, [152,78, 512,151, 512,396, 150,414]],
+    garden: [736, 552, [163,110, 566,101, 564,363, 164,345]],
     studio: [736, 499, [123,58, 611,59, 611,334, 123,334]],
     'white-laptop': [736, 551, [301,57, 582,131, 546,358, 269,273]],
     concrete: [736, 775, [126,178, 479,106, 536,345, 195,446]],
   };
   const scenes = {
-    utopia: 'silver', axora: 'metal', bitplay: 'neon', folio: 'red-studio', codeflow: 'silver',
+    utopia: 'garden', axora: 'metal', bitplay: 'neon', folio: 'red-studio', codeflow: 'silver',
     'aura-nft': 'studio', horizon: 'stone', cortex: 'neon',
     'aether-robotics': 'metal', scribex: 'concrete', 'triarii-growth': 'white-laptop'
   };
