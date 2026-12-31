@@ -133,7 +133,7 @@ document.querySelectorAll('.reveal-text').forEach(el => revealObserver.observe(e
 function initGallery() {
   const track = document.getElementById('gallery-track');
   if (!track) return;
-  const first = ['folio', 'bitplay'];
+  const first = ['utopia', 'axora', 'folio', 'bitplay'];
   const rank = p => first.includes(p.slug) ? first.indexOf(p.slug) : first.length;
   const projects = (window.PROJECTS || [])
     .filter(p => p.group === 'gallery' || p.galleryImage)
