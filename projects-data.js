@@ -309,11 +309,11 @@ window.PROJECTS.unshift(
   {
     group: 'featured',
     slug: 'community-matchmaker',
-    title: 'Community Matchmaker',
+    title: 'GenieTEAMS',
     subtitle: 'STUHI Tampere Hackathon · Junction challenge',
     year: '2026',
     tags: ['Mobile App', 'Hackathon', 'Design', 'Engineering'],
-    image: '/Images/junction-app-home.png',
+    image: '/Images/genieteams-cover.webp',
     awards: ['2nd place – Junction category', 'Best Pitch award'],
     summary: 'A mobile app built with my team at the STUHI × Tampere Hackathon for the Junction challenge. It helps people in the Nordics and Baltics find teammates and mentors, with swipe-based matching, groups and chat.',
     did: ['Product design and UI', 'App engineering', 'Matching and chat flows', 'Pitch preparation with the team'],
@@ -325,11 +325,11 @@ window.PROJECTS.unshift(
       'Result: 2nd place in the Junction category and the Best Pitch award'
     ],
     screens: [
-      { src: '/Images/junction-app-welcome.png', alt: 'Welcome screen' },
-      { src: '/Images/junction-app-home.png', alt: 'Home screen with the Nordics and Baltics globe' },
-      { src: '/Images/junction-app-swipe.png', alt: 'Swipe screen with a match' },
-      { src: '/Images/junction-app-chats.png', alt: 'Chats list' },
-      { src: '/Images/junction-app-profile.png', alt: 'Profile screen' }
+      { src: '/Images/genieteams-welcome.webp', alt: 'Welcome screen' },
+      { src: '/Images/genieteams-home.webp', alt: 'Home screen with the Nordics and Baltics globe' },
+      { src: '/Images/genieteams-swipe.webp', alt: 'Swipe screen with a match' },
+      { src: '/Images/genieteams-chats.webp', alt: 'Chats list' },
+      { src: '/Images/genieteams-profile.webp', alt: 'Profile screen' }
     ],
     story: [
       {
@@ -375,47 +375,5 @@ window.PROJECTS.unshift(
     qr: '/Images/junction-app-qr.png',
     live: 'https://c49d465b-202a-452c-8eb7-126ee7a81d6c.web.bilt.me',
     source: ''
-  },
-  {
-    group: 'featured',
-    slug: 'payment-intelligence-dashboard',
-    title: 'Payment Intelligence Dashboard',
-    subtitle: 'Payments Analytics Dashboard',
-    year: '2026',
-    tags: ['Full-stack', 'Dashboard'],
-    image: '/Images/payment-intelligence-dashboard.png',
-    summary: 'A dashboard interface for exploring payment data.',
-    did: ['Interface design', 'Front-end build', 'Back-end & data', 'Deployment'],
-    details: ['Type: Dashboard', 'Format: Web app', 'Hosting: Render', 'Status: Live'],
-    live: 'https://payment-intelligence-dashboard.onrender.com/',
-    source: 'https://github.com/Eshgin10/Payment-Intelligence-Dashboard'
-  },
-  {
-    group: 'featured',
-    slug: 'data-health',
-    title: 'Data Health',
-    subtitle: 'Data Quality Web App',
-    year: '2026',
-    tags: ['Full-stack', 'Web App'],
-    image: '/Images/data-health.png',
-    summary: 'A web app for checking the health of datasets.',
-    did: ['Interface design', 'Front-end build', 'Back-end & data', 'Deployment'],
-    details: ['Type: Data tool', 'Format: Web app', 'Hosting: Railway', 'Status: Live'],
-    live: 'https://datahealth-production.up.railway.app/',
-    source: 'https://github.com/Eshgin10/DataHealth'
-  },
-  {
-    group: 'featured',
-    slug: 'insight-desk',
-    title: 'Insight Desk',
-    subtitle: 'Insights Web App',
-    year: '2026',
-    tags: ['Full-stack', 'Web App'],
-    image: '/Images/insight-desk.png',
-    summary: 'A web app that turns data into readable insights.',
-    did: ['Interface design', 'Front-end build', 'Back-end & data', 'Deployment'],
-    details: ['Type: Insights tool', 'Format: Web app', 'Hosting: Render', 'Status: Live'],
-    live: 'https://insight-desk-v35h.onrender.com/',
-    source: 'https://github.com/Eshgin10/InsightDesk'
   }
 );

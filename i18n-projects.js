@@ -170,10 +170,7 @@ window.PROJECTS_AZ = {
       }
     ]
   },
-  'payment-intelligence-dashboard': { subtitle: 'Ödəniş analitikası paneli', summary: 'Ödəniş əməliyyatlarını, uğursuzluqları və bərpa göstəricilərini izləmək üçün analitika paneli.' },
-  'data-health': { subtitle: 'Data keyfiyyəti üzrə veb tətbiq', summary: 'Məlumat bazalarının keyfiyyətini və etibarlılığını yoxlayan veb tətbiq.' },
   'nemesis': { subtitle: 'Veb tətbiq', summary: 'İnterfeys və funksionallığı bir araya gətirən tam veb tətbiq.' },
-  'insight-desk': { subtitle: 'Analitika veb tətbiqi', summary: 'Məlumatları aydın nəticələrə və qərarlara çevirən analitika platforması.' },
   'workflow-automation': { subtitle: 'Google Sheets və Gmail avtomatlaşdırması', summary: 'Google Sheets və Gmail arasında iş axınını avtomatlaşdıran inteqrasiya.' },
   'attendance-tracker': { subtitle: 'Davamiyyət izləmə tətbiqi', summary: 'Davamiyyəti qeydə almaq və izləmək üçün veb tətbiq.' },
   'axora': { subtitle: 'Neyron şəbəkələri üzrə tədqiqat laboratoriyası', summary: 'Neyron şəbəkələri üzrə tədqiqat və yüklənə bilən təlim məlumatları təqdim edən uydurma laboratoriya.' },
