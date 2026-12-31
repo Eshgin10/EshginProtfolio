@@ -101,20 +101,6 @@ window.PROJECTS = [
   },
   {
     group: 'gallery',
-    slug: 'aether-robotics',
-    title: 'Aether Robotics',
-    subtitle: 'Humanoid Systems Landing Page',
-    year: '2026',
-    tags: ['Web Design', 'Landing Page'],
-    image: '/Images/aether.png',
-    summary: 'A landing page for a humanoid robotics company.',
-    did: ['Landing page design', 'Responsive front-end', 'Interaction design', 'Product messaging'],
-    details: ['Type: Robotics', 'Format: Landing page', 'Hosting: Lovable', 'Status: Live'],
-    live: 'https://aether-genesis-site-spark.lovable.app',
-    source: ''
-  },
-  {
-    group: 'gallery',
     slug: 'scribex',
     title: 'ScribeX',
     subtitle: 'Digital Solutions Platform',

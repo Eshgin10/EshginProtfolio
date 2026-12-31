@@ -183,7 +183,6 @@ window.PROJECTS_AZ = {
   'aura-nft': { subtitle: 'NFT incəsənət qalereyası', summary: 'NFT rəqəmsal əsərləri üçün vitrin və qalereya səhifəsi.' },
   'horizon': { subtitle: 'Məhsuldarlıq platforması üçün gözləmə siyahısı', summary: 'Məhsuldarlıq platforması üçün gözləmə siyahısı səhifəsi.' },
   'cortex': { subtitle: 'Neyron informasiya sistemi', summary: 'Neyron informasiya sistemi üçün lendinq səhifə konsepti.' },
-  'aether-robotics': { subtitle: 'Humanoid robototexnika lendinq səhifəsi', summary: 'Humanoid robototexnika şirkəti üçün təqdimat səhifəsi.' },
   'scribex': { subtitle: 'Rəqəmsal həllər platforması', summary: 'Rəqəmsal həllər platforması üçün təqdimat saytı.' },
   'triarii-growth': { subtitle: 'Agentlik platforması', summary: 'Böyümə yönümlü agentlik üçün müasir veb sayt.' }
 };

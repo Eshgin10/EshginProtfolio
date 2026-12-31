@@ -149,7 +149,7 @@ function initGallery() {
   const scenes = {
     utopia: 'garden', axora: 'metal', bitplay: 'neon', folio: 'red-studio', codeflow: 'silver',
     'aura-nft': 'studio', horizon: 'stone', cortex: 'neon',
-    'aether-robotics': 'metal', scribex: 'concrete', 'triarii-growth': 'white-laptop'
+    scribex: 'concrete', 'triarii-growth': 'white-laptop'
   };
 
   // Project a 16:10 page onto a quadrilateral, keeping the screenshot as a live DOM layer.
