@@ -173,6 +173,12 @@ function initGallery() {
   const fitScenes = new ResizeObserver(entries => {
     for (const {target, contentRect} of entries) {
       const [w,h] = devices[target.dataset.scene];
+      // Center the outdoor monitor in a 354px-wide crop of the original scene.
+      if (target.dataset.scene === 'meadow') {
+        const zoom = contentRect.width / 354;
+        target.firstElementChild.style.transform = 'scale(' + zoom + ') translate(-9px, 91px)';
+        continue;
+      }
       const scale = Math.max(contentRect.width/w, contentRect.height/h);
       target.firstElementChild.style.transform = 'scale(' + scale + ')';
     }
