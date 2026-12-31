@@ -178,7 +178,8 @@ function initGallery() {
     link.href = project.live;
     link.target = '_blank';
     link.rel = 'noopener';
-    link.innerHTML = '<div class="tile-preview"><img alt=""></div>';
+    link.innerHTML = '<div class="tile-preview"><img alt=""></div>' +
+      '<span class="site-arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span>';
     const img = link.querySelector('img');
     if (index >= 3) img.loading = 'lazy';
     const device = scenes[project.slug];
@@ -204,6 +205,8 @@ function initGallery() {
   });
   const translate = () => tiles.forEach((tile, index) => {
     const project = LNG.project(projects[index]);
+    tile.title = LNG.lang === 'az' ? 'Saytı yeni vərəqdə aç' : 'View full site in a new tab';
+    tile.setAttribute('aria-label', project.title + ' — ' + tile.title);
     tile.querySelector('img').alt = project.title + ' — ' + project.subtitle;
   });
   translate();

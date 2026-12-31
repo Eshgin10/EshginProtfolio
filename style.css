@@ -833,6 +833,7 @@ pre {
 #gallery-track::-webkit-scrollbar { display: none; }
 .gallery-controls { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; }
 .gallery-tile {
+  position: relative;
   flex: 0 0 44%;
   scroll-snap-align: start;
   border-radius: 14px;
@@ -840,6 +841,21 @@ pre {
   background: var(--bg-surface);
   border: 1px solid var(--border-visible);
 }
+.site-arrow {
+  position: absolute;
+  right: clamp(10px, 1.2vw, 16px);
+  bottom: clamp(10px, 1.2vw, 16px);
+  display: grid;
+  place-items: center;
+  width: clamp(34px, 3vw, 40px);
+  aspect-ratio: 1;
+  background: rgb(12 12 12 / 78%);
+  border: 1px solid #ffffff59;
+  border-radius: 50%;
+  color: white;
+  pointer-events: none;
+}
+.gallery-tile:is(:hover, :focus-visible) .site-arrow { color: #101010; background: white; }
 .gallery-tile:focus-visible { outline: 2px solid white; outline-offset: -3px; z-index: 1; }
 .tile-preview { position: relative; overflow: hidden; aspect-ratio: 1.46; pointer-events: none; }
 .device-scene {

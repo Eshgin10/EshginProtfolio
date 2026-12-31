@@ -73,20 +73,6 @@ window.PROJECTS = [
   },
   {
     group: 'gallery',
-    slug: 'horizon',
-    title: 'Horizon',
-    subtitle: 'Productivity Platform Waitlist',
-    year: '2026',
-    tags: ['Waitlist', 'Front-end'],
-    image: '/Images/horizon-waitlist.png',
-    summary: 'A waitlist page for a productivity platform.',
-    did: ['Landing page design', 'Waitlist flow', 'Responsive front-end', 'Interaction design'],
-    details: ['Type: Productivity', 'Format: Waitlist page', 'Hosting: GitHub Pages', 'Status: Live'],
-    live: 'https://eshgin10.github.io/Horizon-Waitlist/',
-    source: 'https://github.com/Eshgin10/Horizon-Waitlist'
-  },
-  {
-    group: 'gallery',
     slug: 'cortex',
     title: 'Cortex',
     subtitle: 'Neural Information System',
@@ -98,6 +84,20 @@ window.PROJECTS = [
     details: ['Type: Concept', 'Format: Landing page', 'Hosting: GitHub Pages', 'Status: Live'],
     live: 'https://eshgin10.github.io/Cortex/',
     source: 'https://github.com/Eshgin10/Cortex'
+  },
+  {
+    group: 'gallery',
+    slug: 'horizon',
+    title: 'Horizon',
+    subtitle: 'Productivity Platform Waitlist',
+    year: '2026',
+    tags: ['Waitlist', 'Front-end'],
+    image: '/Images/horizon-waitlist.png',
+    summary: 'A waitlist page for a productivity platform.',
+    did: ['Landing page design', 'Waitlist flow', 'Responsive front-end', 'Interaction design'],
+    details: ['Type: Productivity', 'Format: Waitlist page', 'Hosting: GitHub Pages', 'Status: Live'],
+    live: 'https://eshgin10.github.io/Horizon-Waitlist/',
+    source: 'https://github.com/Eshgin10/Horizon-Waitlist'
   },
   {
     group: 'gallery',
