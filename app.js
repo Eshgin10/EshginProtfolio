@@ -133,7 +133,11 @@ document.querySelectorAll('.reveal-text').forEach(el => revealObserver.observe(e
 function initGallery() {
   const track = document.getElementById('gallery-track');
   if (!track) return;
-  const projects = (window.PROJECTS || []).filter(p => p.group === 'gallery' || p.galleryImage);
+  const first = ['folio', 'bitplay'];
+  const rank = p => first.includes(p.slug) ? first.indexOf(p.slug) : first.length;
+  const projects = (window.PROJECTS || [])
+    .filter(p => p.group === 'gallery' || p.galleryImage)
+    .sort((a, b) => rank(a) - rank(b));
   // Screen corners clockwise from top left, in the mockup's native pixels.
   const devices = {
     metal:    [736, 551, [152,175, 552,48, 544,337, 125,441]],
